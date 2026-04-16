@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>LEGO Set Explorer</title>
+</head>
+<body>
+    <header>
+        <a href = "#main" class="skip">Skip to Main Content</a>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse.html">Browse Sets</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="tracker.html">Build Tracker</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">
+        <div class="intro-header">
+            <h1>Compare Selected Sets</h1>
+            <p>Review your selected builds side-by-side to find the perfect match for your skills and time.</p>
+            <a href="browse.html" class="btn btn-primary">← Back to Browse</a>
+        </div>
+
+        <div class="compare-table-wrapper card-surface">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th class="feature-column">Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-column">Select sets in Browse to start comparing.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="year"></span> LEGO Explorer Project — SI539 Class Final Project</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+<script src="js/sets-data.js"></script>
+<script src="js/compare.js"></script>
+    

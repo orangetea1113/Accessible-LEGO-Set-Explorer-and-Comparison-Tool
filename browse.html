@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>LEGO Set Explorer</title>
+</head>
+<body>
+    <header>
+        <a href = "#main" class="skip">Skip to Main Content</a>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse.html">Browse Sets</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="tracker.html">Build Tracker</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">
+        <div class="intro-header">
+            <h1>Find Your Next Build</h1>
+            <p>Use the filters below to narrow down LEGO sets based on your preferences and accessibility needs.</p>
+            <a href="compare.html" class="btn btn-primary">→ Go to Compare</a>
+        </div>
+
+        <div class="browse-layout">
+            <aside class="filter-sidebar card-surface">
+                <h2>Filter Sets</h2>
+                <form class="filter-form" action="#" method="GET">
+                    <div class="filter-grid">
+                        <fieldset>
+                            <legend>Est. Build Time</legend>
+                            <label><input type="checkbox" name="time" value="under-2"> Under 2 hours</label>
+                            <label><input type="checkbox" name="time" value="2-5"> 2 - 5 hours</label>
+                            <label><input type="checkbox" name="time" value="5-10"> 5 - 10 hours</label>
+                            <label><input type="checkbox" name="time" value="10-20"> 10 - 20 hours</label>
+                            <label><input type="checkbox" name="time" value="over-20"> Over 20 hours</label>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Difficulty</legend>
+                            <label><input type="checkbox" name="difficulty" value="easy"> Easy</label>
+                            <label><input type="checkbox" name="difficulty" value="medium"> Medium</label>
+                            <label><input type="checkbox" name="difficulty" value="hard"> Hard</label>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Theme</legend>
+                            <label><input type="checkbox" name="theme" value="star-wars"> Star Wars</label>
+                            <label><input type="checkbox" name="theme" value="harry-potter"> Harry Potter</label>
+                            <label><input type="checkbox" name="theme" value="botanical"> Botanical Collection</label>
+                            <label><input type="checkbox" name="theme" value="art"> Art</label>
+                        </fieldset>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="button" class="btn btn-primary filter-apply-btn">Apply Filters</button>
+                        <button type="reset" class="btn-remove filter-clear-link">Clear Filters</button>
+                    </div>
+                </form>
+            </aside>
+
+            <section class="results-grid">
+                <div class="set-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="year"></span> LEGO Explorer Project — SI539 Class Final Project</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+<script src="js/sets-data.js"></script>
+<script src="js/browse.js"></script>
+    

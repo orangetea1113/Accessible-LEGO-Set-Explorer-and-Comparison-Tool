@@ -1,0 +1,465 @@
+.skip {
+    position: absolute;
+    top: -999px;
+}
+
+.skip:focus {
+    top: 5px;
+}
+
+main {
+    padding: 3rem;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #333333;
+}
+
+ul {
+    list-style: none;   
+    padding: 0;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 15px 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    display: flex;
+    gap: 35px;
+    margin: 0;
+}
+
+nav a {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #E22211;
+}
+
+h1{
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    margin: 0.5rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: #E22211;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: white;
+    color: #0055BF;
+}
+
+section {
+    padding: 15px 35px;
+}
+
+/* Index Page Styles */
+.introduction {
+    text-align: center;
+    padding: 4rem 1rem;
+    background-color: #0055BF;
+    color: white;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.feature-item {
+    padding: 2rem;
+    text-align: center;
+}
+
+.set-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.set-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; 
+    background-color: #ddd; 
+}
+
+.set-info {
+    padding: 1.5rem;
+}
+
+.set-stats {
+    margin-top: 1rem;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+}
+
+.set-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background-color: #fafafa;
+    border-top: 1px solid #eee;
+}
+
+.explore-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.intro-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.browse-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.filter-sidebar {
+    padding: 0.9rem;
+    position: sticky;
+    top: 1rem;
+    overflow-y: auto;
+}
+
+.filter-sidebar h2 {
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.filter-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.filter-sidebar .filter-form fieldset {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+
+.filter-form legend {
+    font-weight: bold;
+    color: #0055BF;
+    padding: 0 0.25rem;
+}
+
+.filter-form label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+}
+
+.filter-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    margin-top: 1rem;
+}
+
+.filter-apply-btn {
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1rem;
+    font-size: 1rem;
+}
+
+.filter-clear-link {
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.results-grid {
+    margin-top: 1rem;
+}
+
+.compare-checkbox {
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.hidden-card {
+    display: none;
+}
+
+/* Compare Page Styles */
+.compare-table-wrapper {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: auto; /* When table is too wide, allow horizontal scrolling */
+}
+
+.compare-table {
+    min-width: 700px; 
+    text-align: center;
+}
+
+.compare-table th, .compare-table td {
+    padding: 1rem;
+    border: 1px solid #eee;
+}
+
+.compare-table th:last-child, .compare-table td:last-child {
+    border-right: none;
+}
+
+.feature-column {
+    font-weight: bold;
+    text-align: left;
+    background-color: #fafafa;
+    color: #0055BF;
+    width: fit-content;
+}
+
+.compare-table th img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #828080;
+    text-decoration: underline;
+}
+
+.btn-remove:hover {
+    color: #E22211;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: white;
+}
+
+.badge-hard { 
+    background-color: #E22211; 
+}
+
+.badge-medium { 
+    background-color: #f39c12; 
+}
+
+.badge-easy { 
+    background-color: #27ae60; 
+}
+
+/* Tracker Page Styles */
+.tracker-board {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.tracker-add-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.tracker-field label {
+    display: block;
+    font-weight: bold;
+    color: #0055BF;
+    margin-bottom: 0.35rem;
+}
+
+.tracker-field input,
+.tracker-field select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.tracker-actions .btn {
+    margin: 0;
+    width: 100%;
+}
+
+.tracker-column {
+    border-radius: 8px;
+    padding: 1rem;
+    min-height: 220px;
+}
+
+.column-content {
+    min-height: 120px;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ddd;
+}
+
+.count {
+    background-color: #0055BF;
+    color: #fff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.tracker-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.tracker-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    background-color: #fff;
+}
+
+.card-details {
+    flex-grow: 1;
+}
+
+h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.status-select {
+    width: 100%;
+    padding: 0.4rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.card-surface {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.tracker-empty-state {
+    text-align: center;
+    color: #757272;
+}
+
+footer {
+    background-color: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+    main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .set-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .results-grid .set-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .browse-layout {
+        grid-template-columns: 1fr 3fr;
+    }
+
+    .tracker-add-bar {
+        display: grid;
+        grid-template-columns: 2fr 1fr auto;
+        align-items: end;
+        gap: 1rem;
+    }
+
+    .tracker-actions .btn {
+        width: auto;
+        min-width: 130px;
+    }
+
+    .tracker-board {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+

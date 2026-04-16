@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>LEGO Set Explorer</title>
+</head>
+<body>
+    <header>
+        <a href = "#main" class="skip">Skip to Main Content</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse.html">Browse Sets</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="tracker.html">Build Tracker</a></li>
+            </ul>
+        </nav>
+        <!-- <h1>Welcome to LEGO Explorer</h1> -->
+    </header>
+
+    <main id="main">
+        <section class="introduction">
+            <div>
+                <h1>Explore LEGO Sets Before You Build</h1>
+                <p>Don't just look at the box. Evaluate LEGO sets by estimated build time, difficulty level, creativity, and accessibility needs before you buy.</p>
+                <div>
+                    <a href="browse.html" class="btn btn-primary">Start Browsing</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>How It Works</h2>
+            <div class="features-grid">
+                <article class="feature-item card-surface">
+                    <h3>Filter & Find</h3>
+                    <p>Browse sets by theme, age range, difficulty level, and estimated build time to match your exact needs.</p>
+                </article>
+                <article class="feature-item card-surface">
+                    <h3>Compare Side-by-Side</h3>
+                    <p>Select multiple LEGO sets and view their features next to each other to make an informed decision.</p>
+                </article>
+                <article class="feature-item card-surface">
+                    <h3>Track Your Progress</h3>
+                    <p>Keep organized by marking sets as "Want to Build", "To Build", or "Built" in your personal tracker.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Popular LEGO Sets</h2>
+            <div class="set-grid">
+                <article class="set-card card-surface">
+                    <img src="images/75192.jpg" alt="Fully built LEGO Millennium Falcon model">
+                    <div class="set-info">
+                        <h3>Millennium Falcon</h3>
+                        <p class="theme">Theme: Star Wars</p>
+                        <ul class="set-stats">
+                            <li><strong>Difficulty:</strong> Hard</li>
+                            <li><strong>Build Time:</strong> 20+ hours</li>
+                            <li><strong>Accessibility:</strong> Complex mini-builds</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="set-card card-surface">
+                    <img src="images/76444_Prod.png" alt="LEGO Diagon Alley Wizarding Shops featuring detailed magical storefronts">
+                    <div class="set-info">
+                        <h3>Diagon Alley™ Wizarding Shops</h3>
+                        <p class="theme">Theme: Harry Potter</p>
+                        <ul class="set-stats">
+                            <li><strong>Difficulty:</strong> Medium</li>
+                            <li><strong>Build Time:</strong> 8 - 12 hours</li>
+                            <li><strong>Accessibility:</strong> Modular build, easy to split into sessions</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="set-card card-surface">
+                    <img src="images/76417.png" alt="Massive LEGO Gringotts Wizarding Bank with underground vaults and a dragon">
+                    <div class="set-info">
+                        <h3>Gringotts™ Wizarding Bank</h3>
+                        <p class="theme">Theme: Harry Potter</p>
+                        <ul class="set-stats">
+                            <li><strong>Difficulty:</strong> Hard</li>
+                            <li><strong>Build Time:</strong> 15+ hours</li>
+                            <li><strong>Accessibility:</strong> Structurally heavy, complex underground supports</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="set-card card-surface">
+                    <img src="images/31212.png" alt="LEGO Art 3D wall art depicting the Milky Way Galaxy">
+                    <div class="set-info">
+                        <h3>The Milky Way Galaxy</h3>
+                        <p class="theme">Theme: Art</p>
+                        <ul class="set-stats">
+                            <li><strong>Difficulty:</strong> Medium</li>
+                            <li><strong>Build Time:</strong> 10 - 12 hours</li>
+                            <li><strong>Accessibility:</strong> Highly tactile experience, includes audio soundtrack</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+            <div class="explore-more">
+                <a href="browse.html" class="btn btn-primary">Explore More Sets</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; <span id="year"></span> LEGO Explorer Project — SI539 Class Final Project</p>
+        </footer>
+    </main>
+</body>
+</html>
+
+<script src="js/index.js"></script>

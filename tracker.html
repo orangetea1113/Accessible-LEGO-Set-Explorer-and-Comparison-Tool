@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>LEGO Set Explorer</title>
+</head>
+<body>
+    <header>
+        <a href = "#main" class="skip">Skip to Main Content</a>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse.html">Browse Sets</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="tracker.html">Build Tracker</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <div class="intro-header">
+            <h1>My Build Tracker</h1>
+            <p>Keep track of your LEGO collection. Update the status of your sets below.</p>
+        </div>
+
+        <div class="tracker-add-bar card-surface">
+            <div class="tracker-field">
+                <label for="tracker-search-input">Search Set</label>
+                <input id="tracker-search-input" type="text" list="tracker-set-options" placeholder="Type set name, e.g. Millennium Falcon">
+                <datalist id="tracker-set-options"></datalist>
+            </div>
+
+            <div class="tracker-field">
+                <label for="tracker-add-category">Add To</label>
+                <select id="tracker-add-category">
+                    <option value="wishlist">Want to Build</option>
+                    <option value="backlog">To Build</option>
+                    <option value="completed">Built</option>
+                </select>
+            </div>
+
+            <div class="tracker-actions">
+                <button id="tracker-add-btn" class="btn btn-primary" type="button">Add Set</button>
+            </div>
+        </div>
+
+        <div class="tracker-board">
+            
+            <section class="tracker-column" id="wishlist">
+                <div class="column-header">
+                    <h3>Want to Build</h3>
+                    <span class="count">0</span>
+                </div>
+                <div class="column-content"></div>
+            </section>
+
+            <section class="tracker-column" id="backlog">
+                <div class="column-header">
+                    <h3>To Build</h3>
+                    <span class="count">0</span>
+                </div>
+                <div class="column-content"></div>
+            </section>
+
+            <section class="tracker-column" id="completed">
+                <div class="column-header">
+                    <h3>Built</h3>
+                    <span class="count">0</span>
+                </div>
+                <div class="column-content"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="year"></span> LEGO Explorer Project — SI539 Class Final Project</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+<script src="js/sets-data.js"></script>
+<script src="js/tracker.js"></script>
