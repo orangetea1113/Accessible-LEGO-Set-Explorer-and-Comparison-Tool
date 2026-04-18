@@ -295,6 +295,11 @@ section {
     object-fit: contain;
 }
 
+.compare-table th p {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0.35rem;
+}
+
 .btn-remove {
     background: none;
     border: none;
@@ -349,8 +354,7 @@ section {
     margin-bottom: 0.35rem;
 }
 
-.tracker-field input,
-.tracker-field select {
+.tracker-field input, .tracker-field select {
     width: 100%;
     padding: 0.55rem 0.7rem;
     border: 1px solid #ccc;
@@ -382,6 +386,10 @@ section {
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
     border-bottom: 2px solid #ddd;
+}
+
+.column-header p {
+    font-size: 1.2rem;
 }
 
 .count {
