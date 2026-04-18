@@ -74,7 +74,7 @@ function renderTrackedSets() {
                 <div class="tracker-card card-surface" data-set-id="${item.id}">
                     ${image ? `<img src="${image}" alt="${alt}">` : ''}
                     <div class="card-details">
-                        <h4>${item.name}</h4>
+                        <p class="card-title">${item.name}</p>
                         <label for="status-${categoryKey}-${idx}">Status:</label>
                         <select id="status-${categoryKey}-${idx}" class="status-select" data-set-id="${item.id}">
                             <option value="wishlist" ${item.category === 'wishlist' ? 'selected' : ''}>Want to Build</option>

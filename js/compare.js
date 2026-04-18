@@ -30,7 +30,7 @@ function renderCompareTable(compareTable, selectedSets) {
     const headCells = selectedSets.map((set) => `
         <th>
             <img src="${set.image}" alt="${set.alt}">
-            <p>${set.name}</p>
+            <p class="card-title">${set.name}</p>
             <button class="btn-remove" data-id="${set.id}">Remove</button>
         </th>
     `).join('');
