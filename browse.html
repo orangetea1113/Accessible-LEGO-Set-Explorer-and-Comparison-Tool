@@ -5,32 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/html5reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <title>LEGO Set Explorer</title>
+    <title>Browse Sets - LEGO Set Explorer</title>
 </head>
 <body>
-    <header>
-        <a href = "#main" class="skip">Skip to Main Content</a>
-        <nav class="navbar">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="browse.html" aria-current="page">Browse Sets</a></li>
-                <li><a href="compare.html">Compare</a></li>
-                <li><a href="tracker.html">Build Tracker</a></li>
-            </ul>
-        </nav>
-    </header>
+    <header></header>
     <main id="main">
         <div class="intro-header">
             <h1>Find Your Next Build</h1>
             <p>Use the filters below to narrow down LEGO sets based on your preferences and accessibility needs.</p>
-            <a href="compare.html" class="btn btn-primary">→ Go to Compare</a>
+            <div class="intro-actions">
+                <a href="compare.html" class="btn btn-primary">&rarr; Go to Compare</a>
+                <button type="button" class="btn btn-secondary" id="btn-add-set">+ Add New Set</button>
+            </div>
         </div>
 
         <div class="browse-layout">
             <aside class="filter-sidebar card-surface">
-                <h2>Filter Sets</h2>
+                <h2>Filter & Sort</h2>
                 <form class="filter-form" action="#" method="GET">
                     <div class="filter-grid">
+                        <fieldset>
+                            <legend>Sort By</legend>
+                            <select id="sort-select" class="sort-select">
+                                <option value="name">Name A &rarr; Z</option>
+                                <option value="name-desc">Name Z &rarr; A</option>
+                                <option value="difficulty">Difficulty (Easy &rarr; Hard)</option>
+                                <option value="time">Build Time (Short &rarr; Long)</option>
+                            </select>
+                        </fieldset>
+
                         <fieldset>
                             <legend>Est. Build Time</legend>
                             <label><input type="checkbox" name="time" value="under-2"> Under 2 hours</label>
@@ -64,20 +67,128 @@
             </aside>
 
             <section class="results-grid">
-                <div class="set-grid"></div>
+                <p class="results-count"></p>
+                <div class="set-grid">
+                    <!-- Cards will be rendered by JS -->
+                </div>
             </section>
         </div>
     </main>
 
-    <footer>
-        <div class="footer-content">
-            <p>&copy; <span id="year"></span> LEGO Explorer Project — SI539 Final Project</p>
+    <!-- Add Set Modal -->
+    <div class="modal-overlay hidden" id="add-set-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Set</h2>
+                <button type="button" class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="add-set-number">Set Number or Name *</label>
+                    <div class="input-row">
+                        <input type="text" id="add-set-number" placeholder="e.g. 75192-1 or Millennium Falcon" />
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-fetch-set">Fetch</button>
+                    </div>
+                    <p class="form-hint">Enter a set number or name and click Fetch to auto-fill.</p>
+                    <p class="form-hint" id="fetch-status"></p>
+                    <div id="search-results" class="search-results hidden"></div>
+                </div>
+                <div id="add-set-form">
+                    <div class="form-group">
+                        <label for="add-set-name">Name *</label>
+                        <input type="text" id="add-set-name" placeholder="Enter set name" />
+                    </div>
+                    <div class="form-group">
+                        <label for="add-set-theme">Theme</label>
+                        <input type="text" id="add-set-theme" />
+                    </div>
+                    <div class="form-group">
+                        <label for="add-set-pieces">Piece Count</label>
+                        <input type="number" id="add-set-pieces" />
+                    </div>
+                    <div class="form-group">
+                        <label for="add-set-difficulty">Difficulty</label>
+                        <select id="add-set-difficulty">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-set-time">Build Time</label>
+                        <select id="add-set-time">
+                            <option value="Under 2 hours">Under 2 hours</option>
+                            <option value="2 - 5 hours">2 - 5 hours</option>
+                            <option value="5 - 10 hours">5 - 10 hours</option>
+                            <option value="10 - 20 hours">10 - 20 hours</option>
+                            <option value="20+ hours">20+ hours</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-set-accessibility">Accessibility</label>
+                        <input type="text" id="add-set-accessibility" value="Standard instructions" />
+                    </div>
+                    <div class="form-group">
+                        <label for="add-set-image">Image URL</label>
+                        <input type="text" id="add-set-image" />
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-primary" id="btn-save-set">Save Set</button>
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-set">Cancel</button>
+                    </div>
+                </div>
+            </div>
         </div>
-    </footer>
+    </div>
+
+    <!-- Set Detail Drawer -->
+    <div class="set-drawer-overlay" id="drawer-overlay"></div>
+    <aside class="set-drawer" id="set-drawer">
+        <div class="drawer-header">
+            <span style="font-weight:700;font-size:0.95rem;">Set Details</span>
+            <button class="drawer-close" id="drawer-close">&times;</button>
+        </div>
+        <img class="drawer-img" id="drawer-img" src="" alt="">
+        <div class="drawer-body">
+            <div class="drawer-theme-badge" id="drawer-theme-badge"></div>
+            <h2 class="drawer-title" id="drawer-title"></h2>
+            <div class="drawer-stats-grid">
+                <div class="drawer-stat-item">
+                    <div class="drawer-stat-label">Difficulty</div>
+                    <div class="drawer-stat-value" id="drawer-difficulty"></div>
+                </div>
+                <div class="drawer-stat-item">
+                    <div class="drawer-stat-label">Build Time</div>
+                    <div class="drawer-stat-value" id="drawer-time"></div>
+                </div>
+            </div>
+            <div class="drawer-a11y-box">
+                <div class="drawer-a11y-title">Accessibility</div>
+                <div class="drawer-a11y-text" id="drawer-a11y"></div>
+            </div>
+            <div class="drawer-actions">
+                <a href="compare.html" class="btn btn-secondary btn-sm" style="justify-content:center">Compare</a>
+                <a href="builder.html" class="btn btn-primary btn-sm" id="drawer-builder-link" style="justify-content:center">3D Build</a>
+            </div>
+            <div class="drawer-tracker-section">
+                <label class="drawer-tracker-label">Track This Set</label>
+                <select class="drawer-tracker-select" id="drawer-tracker-select">
+                    <option value="">-- Not tracking --</option>
+                    <option value="wishlist">Want to Build</option>
+                    <option value="backlog">To Build</option>
+                    <option value="completed">Built</option>
+                </select>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/state.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-auth.js"></script>
+    <script src="js/supabase-sync.js"></script>
+    <script src="js/sets-data.js"></script>
+    <script src="js/browse.js"></script>
+    <script src="js/image-lightbox.js"></script>
 </body>
 </html>
-
-<script src="js/sets-data.js"></script>
-<script src="js/browse.js"></script>
-<script src="js/image-lightbox.js"></script>
-    

@@ -10,11 +10,11 @@ window.LEGO_SET_DATA = {
         difficultyKey: 'hard',
         buildTime: '20+ hours',
         timeKey: 'over-20',
-        accessibility: 'Complex mini-builds',
+        accessibility: 'Complex mini-builds'
     },
     '76444': {
         id: '76444',
-        name: 'Diagon Alley™ Wizarding Shops',
+        name: 'Diagon Alley\u2122 Wizarding Shops',
         image: 'images/76444_Prod.png',
         alt: 'LEGO Diagon Alley',
         theme: 'Harry Potter',
@@ -23,11 +23,11 @@ window.LEGO_SET_DATA = {
         difficultyKey: 'medium',
         buildTime: '8 - 12 hours',
         timeKey: '5-10',
-        accessibility: 'Modular build',
+        accessibility: 'Modular build'
     },
     '76417': {
         id: '76417',
-        name: 'Gringotts™ Wizarding Bank',
+        name: 'Gringotts\u2122 Wizarding Bank',
         image: 'images/76417.png',
         alt: 'LEGO Gringotts Wizarding Bank',
         theme: 'Harry Potter',
@@ -36,7 +36,7 @@ window.LEGO_SET_DATA = {
         difficultyKey: 'hard',
         buildTime: '15 - 20 hours',
         timeKey: '10-20',
-        accessibility: 'Complex underground supports',
+        accessibility: 'Complex underground supports'
     },
     '31212': {
         id: '31212',
@@ -49,7 +49,7 @@ window.LEGO_SET_DATA = {
         difficultyKey: 'medium',
         buildTime: '10 - 12 hours',
         timeKey: '10-20',
-        accessibility: 'Audio soundtrack',
+        accessibility: 'Audio soundtrack'
     },
     '31214': {
         id: '31214',
@@ -62,6 +62,6 @@ window.LEGO_SET_DATA = {
         difficultyKey: 'easy',
         buildTime: '2 - 3 hours',
         timeKey: '2-5',
-        accessibility: 'High-contrast colors',
-    },
+        accessibility: 'High-contrast colors'
+    }
 };

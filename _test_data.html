@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Data Test</title></head>
+<body>
+<h1>LEGO_SET_DATA Test</h1>
+<div id="output" style="white-space:pre-wrap;font-family:monospace;background:#111;color:#0f0;padding:20px;"></div>
+<script>
+var out = document.getElementById('output');
+function log(msg) { out.textContent += msg + '\n'; }
+window.onerror = function(m,s,l,c,e) { log('ERROR: ' + m + ' at ' + s + ':' + l); };
+log('Page loaded. Will load sets-data.js...');
+</script>
+<script src="js/sets-data.js" onerror="document.getElementById('output').textContent += 'FAILED to load js/sets-data.js\n'"></script>
+<script>
+log('After sets-data.js:');
+log('  window.LEGO_SET_DATA defined: ' + (typeof window.LEGO_SET_DATA !== 'undefined'));
+if (window.LEGO_SET_DATA) {
+    var keys = Object.keys(window.LEGO_SET_DATA);
+    log('  Number of sets: ' + keys.length);
+    keys.forEach(function(k) {
+        log('  - ' + k + ': ' + window.LEGO_SET_DATA[k].name);
+    });
+} else {
+    log('  LEGO_SET_DATA is undefined or null!');
+}
+log('  set-grid on page: ' + !!document.querySelector('.set-grid'));
+</script>
+</body>
+</html>

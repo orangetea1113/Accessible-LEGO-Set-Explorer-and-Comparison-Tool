@@ -1,0 +1,41 @@
+sequenceDiagram
+    actor User
+    participant App as BuilderApp
+    participant Ghost as GhostManager
+    participant Place as Placement
+    participant Mesh as MeshBuilder
+    participant Stud as StudRenderer
+    participant Scene as SceneManager
+    participant Interact as InteractionManager
+
+    User->>App: 点击视口
+    App->>Interact: hitScene(event)
+    Interact->>Interact: raycaster.intersectObject(mergedBodyMesh)
+    Interact-->>App: intersection point
+
+    App->>Ghost: snapToGrid(point, w, d)
+    Ghost-->>App: snapped position
+
+    App->>Place: placeBrick(entry)
+    Place->>Place: getBaseY(cellX, cellZ, w, d)
+    Place->>Place: checkSupport(entry)
+    Place->>Place: has3DOverlap(entry)
+
+    alt 放置合法
+        Place->>Mesh: buildBrickMesh(entry)
+        Note over Mesh: 不再创建独立 stud mesh
+        Mesh-->>Place: body Group (无 studs)
+
+        Place->>Stud: rebuildAll(placedBricks)
+        Note over Stud: 按颜色分桶创建 InstancedMesh
+        Stud->>Scene: 更新 stud InstancedMesh 到场景
+
+        Place->>Interact: rebuildMergedMesh(placedBricks)
+        Note over Interact: 合并所有 body mesh 为单个 BufferGeometry
+
+        App->>Ghost: updateGhost(...)
+        App->>Scene: updateGrid(bounds)
+        App->>Scene: updateShadowMap(brickCount)
+    else 放置非法
+        App-->>User: 无操作/提示
+    end

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Browse Minimal Test</title>
+<style>
+body { font-family: sans-serif; background: #1a1a2e; color: #eee; padding: 20px; }
+h1 { color: #F7D117; }
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.set-card { background: #16213e; border-radius: 8px; overflow: hidden; padding: 12px; }
+.set-card img { width: 100%; height: 160px; object-fit: cover; border-radius: 4px; }
+.set-card h3 { margin: 8px 0 4px; font-size: 15px; color: #F7D117; }
+.set-card p { margin: 2px 0; font-size: 13px; color: #aaa; }
+#diag { background: #000; color: #0f0; padding: 12px; margin-bottom: 16px; font-family: monospace; font-size: 12px; white-space: pre-wrap; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Browse Minimal Test</h1>
+<div id="diag"></div>
+<div class="set-grid" id="grid"></div>
+
+<script>
+var diag = document.getElementById('diag');
+function log(m) { diag.textContent += m + '\n'; }
+log('=== Diagnostic ===');
+</script>
+
+<!-- Load ONLY the data file -->
+<script src="js/sets-data.js"></script>
+
+<script>
+log('After sets-data.js load:');
+log('  typeof LEGO_SET_DATA = ' + typeof window.LEGO_SET_DATA);
+if (window.LEGO_SET_DATA) {
+    var keys = Object.keys(window.LEGO_SET_DATA);
+    log('  Keys: ' + keys.length);
+    keys.forEach(function(k) {
+        log('  - ' + k + ': ' + window.LEGO_SET_DATA[k].name);
+    });
+} else {
+    log('  LEGO_SET_DATA is undefined!');
+}
+</script>
+
+<script>
+// Minimal card render
+var SD = window.LEGO_SET_DATA || {};
+var grid = document.getElementById('grid');
+log('  Grid element found: ' + !!grid);
+log('  Rendering cards...');
+
+var count = 0;
+Object.keys(SD).forEach(function(id) {
+    var s = SD[id];
+    if (!s) return;
+    count++;
+    var card = document.createElement('article');
+    card.className = 'set-card';
+    card.innerHTML =
+        '<img src="' + (s.image || 'images/placeholder.jpg') + '" alt="' + (s.alt || s.name) + '">' +
+        '<h3>' + s.name + '</h3>' +
+        '<p>Theme: ' + (s.theme || 'Unknown') + '</p>' +
+        '<p>Difficulty: ' + (s.difficulty || 'Unknown') + '</p>' +
+        '<p>Build Time: ' + (s.buildTime || 'Unknown') + '</p>';
+    grid.appendChild(card);
+});
+
+log('  Cards created: ' + count);
+log('  Grid children: ' + grid.children.length);
+log('=== DONE ===');
+</script>
+</body>
+</html>

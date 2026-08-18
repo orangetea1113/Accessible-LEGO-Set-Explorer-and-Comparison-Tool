@@ -1,0 +1,151 @@
+classDiagram
+    class Constants {
+        +LEGO_COLORS: Array~{name,hex}~
+        +BRICK_H: float = 1.2
+        +PLATE_H: float = 0.4
+        +STUD_RADIUS: float = 0.29
+        +STUD_H: float = 0.17
+        +DEBUG: boolean = false
+        +getStudGridOffsets(w, d, type): Array~{gx,gz}~
+    }
+
+    class SceneManager {
+        +renderer: WebGLRenderer
+        +scene: Scene
+        +camera: PerspectiveCamera
+        +controls: OrbitControls
+        +sunLight: DirectionalLight
+        +gridHelper: GridHelper
+        +init(container): void
+        +updateGrid(bounds): void
+        +updateShadowMap(brickCount): void
+        +animate(): void
+    }
+
+    class StudRenderer {
+        +STUD_GEO: CylinderGeometry
+        +studMeshes: Map~string, InstancedMesh~
+        +rebuildAll(placedBricks): void
+        +addStudInstances(brick): void
+        +removeStudInstances(color): void
+        +dispose(): void
+    }
+
+    class MeshBuilder {
+        +buildRect(w, d, type, color): Group
+        +buildSlope(w, d, color): Group
+        +buildRound(w, d, color): Group
+        +buildWedge(w, d, color): Group
+        +buildArch(color): Group
+        +buildDecor(type, color): Group
+        +buildInvSlope(w, d, color): Group
+        +buildCurve(w, d, color): Group
+        +buildSideStudBrick(w, d, color): Group
+        +buildCurvedSlope(w, d, color): Group
+        +buildTechnicPlate(w, d, color): Group
+        +buildCorner(w, d, color): Group
+        +buildBaseplate(w, d, color): Group
+        +buildBrickMesh(entry): Group
+    }
+
+    class Placement {
+        +placedBricks: Array~BrickEntry~
+        +brickHistory: Array
+        +placeBrick(entry): void
+        +removeBrick(entry): void
+        +undoLast(): void
+        +resetAll(): void
+        +getBaseY(cellX, cellZ, w, d): float
+        +checkSupport(entry): boolean
+        +has3DOverlap(entry): boolean
+        +hasBrickAbove(entry): boolean
+        +getBrickHeight(type): float
+    }
+
+    class GhostManager {
+        +ghostMesh: Group|null
+        +updateGhost(mode, currentW, currentD, currentType, currentColor): void
+        +hidePreview(): void
+        +snapToGrid(pt, w, d): Vector3
+    }
+
+    class InteractionManager {
+        +raycaster: Raycaster
+        +mergedBodyMesh: Mesh|null
+        +selectedEntry: BrickEntry|null
+        +hitScene(event): Intersection|null
+        +hitBrickEntry(event): BrickEntry|null
+        +selectBrick(entry): void
+        +clearSelection(): void
+        +moveEntry(entry, dx, dz): void
+        +rotateSelected(): void
+        +rebuildMergedMesh(placedBricks): void
+    }
+
+    class InstructionsPanel {
+        +buildLayerSteps(): Array~Step~
+        +renderStepCanvas(step, canvas): void
+        +drawBrickOnCanvas(ctx, entry, scale): void
+    }
+
+    class StatsPanel {
+        +computeStats(): StatsData
+        +renderStatsPanel(data): void
+    }
+
+    class SaveLoad {
+        +getBrickData(): Array~SerializedBrick~
+        +loadBrickData(data): void
+        +initDialogHandlers(): void
+    }
+
+    class MobileUI {
+        +initMobileToolbar(): void
+        +showColorPopup(): void
+        +showShapePopup(): void
+    }
+
+    class BuilderApp {
+        +mode: string
+        +currentColor: string
+        +currentW: int
+        +currentD: int
+        +currentType: string
+        +init(): void
+        +setMode(mode): void
+        +setColor(color): void
+        +setShape(w, d, type): void
+    }
+
+    class BrickEntry {
+        +cellX: int
+        +cellZ: int
+        +posY: float
+        +w: int
+        +d: int
+        +type: string
+        +color: string
+        +mesh: Group
+    }
+
+    BuilderApp --> Constants : uses
+    BuilderApp --> SceneManager : owns
+    BuilderApp --> StudRenderer : owns
+    BuilderApp --> MeshBuilder : uses
+    BuilderApp --> Placement : owns
+    BuilderApp --> GhostManager : owns
+    BuilderApp --> InteractionManager : owns
+    BuilderApp --> InstructionsPanel : uses
+    BuilderApp --> StatsPanel : uses
+    BuilderApp --> SaveLoad : uses
+    BuilderApp --> MobileUI : uses
+
+    Placement --> BrickEntry : manages
+    StudRenderer --> Constants : uses
+    MeshBuilder --> Constants : uses
+    InteractionManager --> BrickEntry : selects
+    GhostManager --> Placement : reads
+    InstructionsPanel --> Placement : reads
+    StatsPanel --> Placement : reads
+    SaveLoad --> Placement : reads/writes
+    SceneManager --> StudRenderer : attaches to scene

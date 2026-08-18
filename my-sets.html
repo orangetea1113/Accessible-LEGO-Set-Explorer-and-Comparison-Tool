@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>My Sets - LEGO Set Explorer</title>
+</head>
+<body>
+    <header></header>
+
+    <div class="my-sets-hero">
+        <h1>My Collection</h1>
+        <p>Manage your LEGO collection &mdash; want list, in progress, and completed builds.</p>
+    </div>
+
+    <div class="my-sets-tabs" id="my-sets-tabs">
+        <button class="my-sets-tab active" data-tab="all">
+            All
+            <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button class="my-sets-tab" data-tab="wishlist">
+            Want to Build
+            <span class="tab-count" id="count-wishlist">0</span>
+        </button>
+        <button class="my-sets-tab" data-tab="backlog">
+            To Build
+            <span class="tab-count" id="count-backlog">0</span>
+        </button>
+        <button class="my-sets-tab" data-tab="completed">
+            Built
+            <span class="tab-count" id="count-completed">0</span>
+        </button>
+        <button class="my-sets-tab" data-tab="builds">
+            My Builds
+            <span class="tab-count" id="count-builds">0</span>
+        </button>
+    </div>
+
+    <main id="main" style="padding:0;max-width:100%">
+        <!-- Quick add bar -->
+        <div style="padding:1.25rem 1.5rem 0;">
+            <div class="my-sets-add-bar">
+                <input type="text" id="my-sets-search-input" list="my-sets-datalist" placeholder="Search set name...">
+                <datalist id="my-sets-datalist"></datalist>
+                <select id="my-sets-add-category">
+                    <option value="wishlist">Want to Build</option>
+                    <option value="backlog">To Build</option>
+                    <option value="completed">Built</option>
+                </select>
+                <button class="btn btn-primary btn-sm" id="my-sets-add-btn">+ Add</button>
+            </div>
+        </div>
+
+        <!-- All sets tab -->
+        <section class="my-sets-section active" id="section-all">
+            <div class="my-sets-grid" id="grid-all"></div>
+            <div class="my-sets-empty" id="empty-all" style="display:none">
+                <div class="my-sets-empty-icon">🧱</div>
+                <p>Your collection is empty.</p>
+                <a href="browse.html" class="btn btn-primary">Browse Sets</a>
+            </div>
+        </section>
+
+        <!-- Wishlist tab -->
+        <section class="my-sets-section" id="section-wishlist">
+            <div class="my-sets-grid" id="grid-wishlist"></div>
+            <div class="my-sets-empty" id="empty-wishlist" style="display:none">
+                <div class="my-sets-empty-icon">⭐</div>
+                <p>No sets in your wishlist yet.</p>
+                <a href="browse.html" class="btn btn-secondary">Browse Sets</a>
+            </div>
+        </section>
+
+        <!-- Backlog tab -->
+        <section class="my-sets-section" id="section-backlog">
+            <div class="my-sets-grid" id="grid-backlog"></div>
+            <div class="my-sets-empty" id="empty-backlog" style="display:none">
+                <div class="my-sets-empty-icon">📦</div>
+                <p>No sets waiting to be built.</p>
+            </div>
+        </section>
+
+        <!-- Completed tab -->
+        <section class="my-sets-section" id="section-completed">
+            <div class="my-sets-grid" id="grid-completed"></div>
+            <div class="my-sets-empty" id="empty-completed" style="display:none">
+                <div class="my-sets-empty-icon">🏆</div>
+                <p>No completed sets yet. Time to start building!</p>
+                <a href="builder.html" class="btn btn-secondary">Open Builder</a>
+            </div>
+        </section>
+
+        <!-- My Builds tab (saved Builder builds) -->
+        <section class="my-sets-section" id="section-builds">
+            <div class="my-sets-grid" id="grid-builds"></div>
+            <div class="my-sets-empty" id="empty-builds" style="display:none">
+                <div class="my-sets-empty-icon">🔧</div>
+                <p>No saved builds yet.</p>
+                <a href="builder.html" class="btn btn-primary">Open Builder</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/state.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/sets-data.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-auth.js"></script>
+    <script src="js/supabase-sync.js"></script>
+    <script>
+        Shell.initNav('my-sets');
+        Shell.initAuth();
+        Shell.initFooter();
+
+        var SET_DATA = window.LEGO_SET_DATA || {};
+        var TRACKER_KEY = 'legoTrackedSets';
+
+        function normalizeCategory(c) {
+            if (c === 'wishlist' || c === 'backlog' || c === 'completed') return c;
+            if (c === 'Want to Build' || c === 'Wishlist') return 'wishlist';
+            if (c === 'To Build' || c === 'In Progress') return 'backlog';
+            if (c === 'Built' || c === 'Completed') return 'completed';
+            return null;
+        }
+
+        function getTrackedSets() {
+            try {
+                var raw = localStorage.getItem(TRACKER_KEY);
+                if (!raw) return [];
+                var parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return [];
+                return parsed.map(function (item) {
+                    return {
+                        id: item.id,
+                        name: item.name,
+                        category: normalizeCategory(item.category),
+                        addedDate: item.addedDate,
+                        completedDate: item.completedDate || null,
+                        rating: typeof item.rating === 'number' && item.rating >= 1 && item.rating <= 5 ? item.rating : 0,
+                        notes: item.notes || ''
+                    };
+                }).filter(function (item) { return item.category; });
+            } catch (e) { return []; }
+        }
+
+        function saveTrackedSets(sets) {
+            localStorage.setItem(TRACKER_KEY, JSON.stringify(sets));
+        }
+
+        function getSetInfo(id, name) {
+            if (SET_DATA[id]) return SET_DATA[id];
+            return { id: id, name: name, image: 'images/placeholder.jpg', alt: 'LEGO ' + name, theme: 'Unknown' };
+        }
+
+        function renderAll() {
+            var tracked = getTrackedSets();
+            var categories = { all: tracked, wishlist: [], backlog: [], completed: [] };
+
+            tracked.forEach(function (item) {
+                if (categories[item.category]) categories[item.category].push(item);
+            });
+
+            document.getElementById('count-all').textContent = tracked.length;
+            document.getElementById('count-wishlist').textContent = categories.wishlist.length;
+            document.getElementById('count-backlog').textContent = categories.backlog.length;
+            document.getElementById('count-completed').textContent = categories.completed.length;
+
+            // Render tracked sets tabs
+            ['all', 'wishlist', 'backlog', 'completed'].forEach(function (tab) {
+                var gridId = 'grid-' + tab;
+                var emptyId = 'empty-' + tab;
+                var grid = document.getElementById(gridId);
+                var empty = document.getElementById(emptyId);
+                var items = categories[tab];
+
+                if (!grid || !empty) return;
+
+                if (items.length === 0) {
+                    grid.innerHTML = '';
+                    empty.style.display = 'block';
+                    return;
+                }
+
+                empty.style.display = 'none';
+                var html = '';
+                items.forEach(function (item) {
+                    var info = getSetInfo(item.id, item.name);
+                    var isCompleted = item.category === 'completed';
+                    var metaHtml = '';
+
+                    if (isCompleted) {
+                        // Star rating
+                        var stars = item.rating || 0;
+                        var ratingHtml = '<div class="star-rating" data-set-id="' + item.id + '">';
+                        for (var s = 1; s <= 5; s++) {
+                            ratingHtml += '<span class="star' + (s <= stars ? ' filled' : '') + '" data-value="' + s + '">&#9733;</span>';
+                        }
+                        ratingHtml += '</div>';
+
+                        // Completed date
+                        var compDate = item.completedDate
+                            ? new Date(item.completedDate).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+                            : '';
+
+                        // Notes
+                        var noteText = item.notes || '';
+                        var notesHtml = '<div class="my-set-notes" data-set-id="' + item.id + '">' +
+                            '<div class="my-set-notes-display">' + noteText + '</div>' +
+                        '</div>';
+
+                        metaHtml = '<div class="my-set-meta">' +
+                            (compDate ? '<span class="completed-badge">&#128197; ' + compDate + '</span>' : '') +
+                            ratingHtml +
+                        '</div>' + notesHtml;
+                    }
+
+                    html +=
+                        '<div class="my-set-card">' +
+                            '<img src="' + (info.image || 'images/placeholder.jpg') + '" alt="' + (info.alt || item.name) + '">' +
+                            '<div class="my-set-card-body">' +
+                                '<div class="my-set-name">' + item.name + '</div>' +
+                                '<div class="my-set-theme">' + (info.theme || 'Unknown') + '</div>' +
+                                metaHtml +
+                            '</div>' +
+                            '<div class="my-set-card-footer">' +
+                                '<select class="my-set-status-select" data-set-id="' + item.id + '" data-set-name="' + item.name + '">' +
+                                    '<option value="wishlist"' + (item.category === 'wishlist' ? ' selected' : '') + '>Want to Build</option>' +
+                                    '<option value="backlog"'  + (item.category === 'backlog'  ? ' selected' : '') + '>To Build</option>' +
+                                    '<option value="completed"' + (item.category === 'completed' ? ' selected' : '') + '>Built</option>' +
+                                '</select>' +
+                                '<button class="my-set-remove-btn" data-set-id="' + item.id + '" title="Remove">&times;</button>' +
+                            '</div>' +
+                        '</div>';
+                });
+                grid.innerHTML = html;
+            });
+
+            // Render My Builds tab
+            renderBuildsTab();
+        }
+
+        function renderBuildsTab() {
+            var builds = AppState.getSavedBuilds();
+            var grid = document.getElementById('grid-builds');
+            var empty = document.getElementById('empty-builds');
+            var countEl = document.getElementById('count-builds');
+
+            if (countEl) countEl.textContent = builds.length;
+
+            if (!grid || !empty) return;
+
+            if (builds.length === 0) {
+                grid.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            var html = '';
+            builds.forEach(function (b) {
+                var date = new Date(b.createdAt);
+                var dateStr = date.toLocaleDateString();
+                html +=
+                    '<div class="my-set-card">' +
+                        '<div class="my-set-card-body" style="text-align:center;padding:1.5rem 1rem;">' +
+                            '<div style="font-size:2rem;margin-bottom:0.5rem;">🧱</div>' +
+                            '<div class="my-set-name">' + b.name + '</div>' +
+                            '<div class="my-set-theme">Created ' + dateStr + '</div>' +
+                        '</div>' +
+                        '<div class="my-set-card-footer">' +
+                            '<button class="my-set-status-select build-load-btn" data-build-id="' + b.id + '">📂 Load</button>' +
+                            '<button class="my-set-remove-btn build-delete-btn" data-build-id="' + b.id + '" title="Delete">&times;</button>' +
+                        '</div>' +
+                    '</div>';
+            });
+            grid.innerHTML = html;
+
+            // Wire load buttons
+            grid.querySelectorAll('.build-load-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var buildId = this.dataset.buildId;
+                    var builds = AppState.getSavedBuilds();
+                    var found = builds.find(function (b) { return b.id === buildId; });
+                    if (found) {
+                        localStorage.setItem('legoLoadBuild', JSON.stringify(found));
+                        location.href = 'builder.html';
+                    }
+                });
+            });
+
+            // Wire delete buttons
+            grid.querySelectorAll('.build-delete-btn').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    var buildId = this.dataset.buildId;
+                    console.log('[DELETE] Clicked delete for buildId:', buildId);
+
+                    // Direct delete (skip confirm — might be blocked in preview)
+                    try {
+                        var before = AppState.getSavedBuilds();
+                        console.log('[DELETE] Builds before:', before.length);
+                        AppState.deleteBuild(buildId);
+                        var after = AppState.getSavedBuilds();
+                        console.log('[DELETE] Builds after:', after.length, 'deleted:', before.length - after.length);
+                    } catch (err) {
+                        console.error('[DELETE] Error:', err);
+                        alert('Delete failed: ' + err.message);
+                        return;
+                    }
+                    renderAll();
+                });
+            });
+        }
+
+        function populateDatalist() {
+            var datalist = document.getElementById('my-sets-datalist');
+            if (!datalist) return;
+            var names = [];
+            Object.values(SET_DATA).forEach(function (s) { names.push(s.name); });
+            names = names.filter(function (v, i) { return names.indexOf(v) === i; }).sort();
+            datalist.innerHTML = names.map(function (n) {
+                return '<option value="' + n + '">';
+            }).join('');
+        }
+
+        function addSet() {
+            var input = document.getElementById('my-sets-search-input');
+            var catSelect = document.getElementById('my-sets-add-category');
+            if (!input || !catSelect) return;
+
+            var keyword = input.value.trim().toLowerCase();
+            if (!keyword) return;
+
+            var matched = Object.values(SET_DATA).find(function (s) {
+                return s.name.toLowerCase() === keyword;
+            }) || Object.values(SET_DATA).find(function (s) {
+                return s.name.toLowerCase().indexOf(keyword) !== -1;
+            });
+            if (!matched) { alert('Set not found. Try browsing to add new sets.'); return; }
+
+            var tracked = getTrackedSets();
+            var idx = tracked.findIndex(function (t) { return t.id === matched.id; });
+            var cat = catSelect.value;
+
+            if (idx >= 0) {
+                tracked[idx].category = cat;
+                if (cat === 'completed' && !tracked[idx].completedDate) {
+                    tracked[idx].completedDate = new Date().toISOString();
+                }
+            } else {
+                var entry = { id: matched.id, name: matched.name, category: cat, addedDate: new Date().toISOString() };
+                if (cat === 'completed') entry.completedDate = new Date().toISOString();
+                tracked.push(entry);
+            }
+
+            saveTrackedSets(tracked);
+            input.value = '';
+            renderAll();
+            AppState.emit('tracker-changed', AppState.getTrackerCounts());
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderAll();
+            populateDatalist();
+
+            // Tab switching
+            var tabs = document.querySelectorAll('.my-sets-tab');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    this.classList.add('active');
+
+                    var targetTab = this.dataset.tab;
+                    document.querySelectorAll('.my-sets-section').forEach(function (s) {
+                        s.classList.toggle('active', s.id === 'section-' + targetTab);
+                    });
+                });
+            });
+
+            // Add button
+            var addBtn = document.getElementById('my-sets-add-btn');
+            if (addBtn) addBtn.addEventListener('click', addSet);
+
+            // Enter key on search input
+            var searchInput = document.getElementById('my-sets-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); addSet(); }
+                });
+            }
+
+            // Status change (event delegation)
+            document.addEventListener('change', function (e) {
+                if (!e.target.classList.contains('my-set-status-select')) return;
+                var setId = e.target.dataset.setId;
+                var newCat = e.target.value;
+                var tracked = getTrackedSets();
+                var idx = tracked.findIndex(function (t) { return t.id === setId; });
+                if (idx >= 0) {
+                    tracked[idx].category = newCat;
+                    if (newCat === 'completed' && !tracked[idx].completedDate) {
+                        tracked[idx].completedDate = new Date().toISOString();
+                    }
+                    saveTrackedSets(tracked);
+                    renderAll();
+                    AppState.emit('tracker-changed', AppState.getTrackerCounts());
+                }
+            });
+
+            // Remove button (skip build-delete-btn — handled by renderBuildsTab)
+            document.addEventListener('click', function (e) {
+                if (!e.target.classList.contains('my-set-remove-btn') || e.target.classList.contains('build-delete-btn')) return;
+                var setId = e.target.dataset.setId;
+                var tracked = getTrackedSets().filter(function (t) { return t.id !== setId; });
+                saveTrackedSets(tracked);
+                renderAll();
+                AppState.emit('tracker-changed', AppState.getTrackerCounts());
+            });
+
+            // Star rating click (event delegation)
+            document.addEventListener('click', function (e) {
+                if (!e.target.classList.contains('star')) return;
+                var star = e.target;
+                var ratingContainer = star.closest('.star-rating');
+                if (!ratingContainer) return;
+                var setId = ratingContainer.dataset.setId;
+                var value = parseInt(star.dataset.value) || 0;
+                var tracked = getTrackedSets();
+                var idx = tracked.findIndex(function (t) { return t.id === setId; });
+                if (idx >= 0 && tracked[idx].category === 'completed') {
+                    tracked[idx].rating = value;
+                    saveTrackedSets(tracked);
+                    renderAll();
+                    AppState.emit('tracker-changed', AppState.getTrackerCounts());
+                }
+            });
+
+            // Notes inline edit (event delegation)
+            document.addEventListener('click', function (e) {
+                if (!e.target.classList.contains('my-set-notes-display')) return;
+                var display = e.target;
+                if (display.querySelector('textarea')) return;
+                var notesContainer = display.closest('.my-set-notes');
+                if (!notesContainer) return;
+                var setId = notesContainer.dataset.setId;
+                var currentText = display.textContent.trim();
+                var input = document.createElement('textarea');
+                input.className = 'my-set-notes-input';
+                input.value = currentText;
+                input.rows = 2;
+                input.placeholder = 'Add your notes...';
+                display.replaceWith(input);
+                input.focus();
+                input.setSelectionRange(input.value.length, input.value.length);
+
+                function saveNotes() {
+                    var newText = input.value.trim();
+                    var tracked = getTrackedSets();
+                    var idx = tracked.findIndex(function (t) { return t.id === setId; });
+                    if (idx >= 0) {
+                        tracked[idx].notes = newText;
+                        saveTrackedSets(tracked);
+                    }
+                    renderAll();
+                    AppState.emit('tracker-changed', AppState.getTrackerCounts());
+                }
+
+                input.addEventListener('blur', saveNotes);
+                input.addEventListener('keydown', function (ev) {
+                    if (ev.key === 'Enter' && !ev.shiftKey) {
+                        ev.preventDefault();
+                        input.blur();
+                    }
+                    if (ev.key === 'Escape') {
+                        input.value = currentText;
+                        input.blur();
+                    }
+                });
+            });
+
+            // Listen for builds changes
+            AppState.on('builds-changed', renderBuildsTab);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>LEGO Builder – LEGO Set Explorer</title>
+    <link rel="stylesheet" href="css/builder.css">
+</head>
+<body>
+    <header></header>
+
+    <main id="builder-main">
+        <aside id="sidebar" role="toolbar" aria-label="Builder controls">
+            <div class="side-section">
+                <div class="side-title">&#x1f527; Mode</div>
+                <div class="mode-grid">
+                    <button class="mode-btn" id="btn-view">&#x1f441; View</button>
+                    <button class="mode-btn active-place" id="btn-place">&#x270f; Place</button>
+                    <button class="mode-btn" id="btn-delete">&#x1f5d1; Delete</button>
+                    <button class="mode-btn" id="btn-select">&#x1f3af; Select</button>
+                </div>
+            </div>
+
+            <div class="side-section">
+                <div class="side-title">&#x1f9f1; Shapes</div>
+                <div class="brick-sep">Bricks</div>
+                <div class="brick-grid" id="shape-bricks">
+                    <button class="brick-btn active" data-w="1" data-d="1" data-type="brick">1&times;1</button>
+                    <button class="brick-btn" data-w="1" data-d="2" data-type="brick">1&times;2</button>
+                    <button class="brick-btn" data-w="1" data-d="3" data-type="brick">1&times;3</button>
+                    <button class="brick-btn" data-w="1" data-d="4" data-type="brick">1&times;4</button>
+                    <button class="brick-btn" data-w="1" data-d="6" data-type="brick">1&times;6</button>
+                    <button class="brick-btn" data-w="1" data-d="8" data-type="brick">1&times;8</button>
+                    <button class="brick-btn" data-w="1" data-d="10" data-type="brick">1&times;10</button>
+                    <button class="brick-btn" data-w="2" data-d="2" data-type="brick">2&times;2</button>
+                    <button class="brick-btn" data-w="2" data-d="3" data-type="brick">2&times;3</button>
+                    <button class="brick-btn" data-w="2" data-d="4" data-type="brick">2&times;4</button>
+                    <button class="brick-btn" data-w="2" data-d="6" data-type="brick">2&times;6</button>
+                    <button class="brick-btn" data-w="2" data-d="8" data-type="brick">2&times;8</button>
+                    <button class="brick-btn" data-w="2" data-d="10" data-type="brick">2&times;10</button>
+                    <button class="brick-btn" data-w="3" data-d="3" data-type="brick">3&times;3</button>
+                    <button class="brick-btn" data-w="4" data-d="4" data-type="brick">4&times;4</button>
+                </div>
+                <div class="brick-sep">Plates</div>
+                <div class="brick-grid" id="shape-plates">
+                    <button class="brick-btn" data-w="1" data-d="1" data-type="plate">1&times;1</button>
+                    <button class="brick-btn" data-w="1" data-d="2" data-type="plate">1&times;2</button>
+                    <button class="brick-btn" data-w="1" data-d="3" data-type="plate">1&times;3</button>
+                    <button class="brick-btn" data-w="1" data-d="4" data-type="plate">1&times;4</button>
+                    <button class="brick-btn" data-w="1" data-d="6" data-type="plate">1&times;6</button>
+                    <button class="brick-btn" data-w="1" data-d="8" data-type="plate">1&times;8</button>
+                    <button class="brick-btn" data-w="2" data-d="2" data-type="plate">2&times;2</button>
+                    <button class="brick-btn" data-w="2" data-d="3" data-type="plate">2&times;3</button>
+                    <button class="brick-btn" data-w="2" data-d="4" data-type="plate">2&times;4</button>
+                    <button class="brick-btn" data-w="2" data-d="8" data-type="plate">2&times;8</button>
+                    <button class="brick-btn" data-w="4" data-d="4" data-type="plate">4&times;4</button>
+                    <button class="brick-btn" data-w="4" data-d="8" data-type="plate">4&times;8</button>
+                </div>
+                <div class="brick-sep">Tiles (smooth)</div>
+                <div class="brick-grid" id="shape-tiles">
+                    <button class="brick-btn" data-w="1" data-d="1" data-type="tile">1&times;1</button>
+                    <button class="brick-btn" data-w="1" data-d="2" data-type="tile">1&times;2</button>
+                    <button class="brick-btn" data-w="1" data-d="3" data-type="tile">1&times;3</button>
+                    <button class="brick-btn" data-w="1" data-d="4" data-type="tile">1&times;4</button>
+                    <button class="brick-btn" data-w="2" data-d="2" data-type="tile">2&times;2</button>
+                    <button class="brick-btn" data-w="2" data-d="3" data-type="tile">2&times;3</button>
+                    <button class="brick-btn" data-w="2" data-d="4" data-type="tile">2&times;4</button>
+                </div>
+                <div class="brick-sep">Slopes 45&deg;</div>
+                <div class="brick-grid" id="shape-slopes">
+                    <button class="brick-btn" data-w="1" data-d="2" data-type="slope">1&times;2</button>
+                    <button class="brick-btn" data-w="2" data-d="2" data-type="slope">2&times;2</button>
+                    <button class="brick-btn" data-w="1" data-d="3" data-type="slope">1&times;3</button>
+                    <button class="brick-btn" data-w="2" data-d="4" data-type="slope">2&times;4</button>
+                </div>
+                <div class="brick-sep">Round</div>
+                <div class="brick-grid" id="shape-rounds">
+                    <button class="brick-btn" data-w="1" data-d="1" data-type="round">1&times;1</button>
+                    <button class="brick-btn" data-w="2" data-d="2" data-type="round">2&times;2</button>
+                </div>
+                <div class="brick-sep">Wedges</div>
+                <div class="brick-grid" id="shape-wedges">
+                    <button class="brick-btn" data-w="2" data-d="2" data-type="wedge">2&times;2</button>
+                    <button class="brick-btn" data-w="2" data-d="4" data-type="wedge">2&times;4</button>
+                    <button class="brick-btn" data-w="3" data-d="2" data-type="wedge">3&times;2</button>
+                </div>
+                <div class="brick-sep">Arches</div>
+                <div class="brick-grid" id="shape-arches">
+                    <button class="brick-btn" data-w="1" data-d="4" data-type="arch">1&times;4</button>
+                    <button class="brick-btn" data-w="2" data-d="4" data-type="arch">2&times;4</button>
+                    <button class="brick-btn" data-w="2" data-d="6" data-type="arch">2&times;6</button>
+                </div>
+                <div class="brick-sep">Decor</div>
+                <div class="brick-grid" id="shape-decors">
+                    <button class="brick-btn" data-w="1" data-d="1" data-type="decor">1&times;1</button>
+                </div>
+                <div class="brick-sep">Side-Stud Bricks</div>
+                <div class="brick-grid" id="shape-side-studs">
+                    <button class="brick-btn" data-w="1" data-d="2" data-type="brick_side_stud">1&times;2</button>
+                </div>
+                <div class="brick-sep">Technic Plates</div>
+                <div class="brick-grid" id="shape-technic-plates">
+                    <button class="brick-btn" data-w="2" data-d="4" data-type="technic_plate">2&times;4</button>
+                </div>
+                <div class="brick-sep">Inv. Slopes</div>
+                <div class="brick-grid" id="shape-inv-slopes">
+                    <button class="brick-btn" data-w="1" data-d="2" data-type="inv_slope">1&times;2</button>
+                </div>
+                <div class="brick-sep">Curves</div>
+                <div class="brick-grid" id="shape-curves">
+                    <button class="brick-btn" data-w="1" data-d="2" data-type="curve">1&times;2</button>
+                </div>
+                <div class="brick-sep">Curved Slopes</div>
+                <div class="brick-grid" id="shape-curved-slopes">
+                    <button class="brick-btn" data-w="2" data-d="4" data-type="curved_slope">2&times;4</button>
+                </div>
+                <div class="brick-sep">Corners</div>
+                <div class="brick-grid" id="shape-corners">
+                    <button class="brick-btn" data-w="2" data-d="2" data-type="corner">2&times;2</button>
+                </div>
+                <div class="brick-sep">Baseplates</div>
+                <div class="brick-grid" id="shape-baseplates">
+                    <button class="brick-btn" data-w="8" data-d="8" data-type="baseplate">8&times;8</button>
+                    <button class="brick-btn" data-w="12" data-d="6" data-type="baseplate">12&times;6</button>
+                    <button class="brick-btn" data-w="16" data-d="8" data-type="baseplate">16&times;8</button>
+                    <button class="brick-btn" data-w="16" data-d="16" data-type="baseplate">16&times;16</button>
+                    <button class="brick-btn" data-w="32" data-d="32" data-type="baseplate">32&times;32</button>
+                    <button class="brick-btn" data-w="48" data-d="48" data-type="baseplate">48&times;48</button>
+                </div>
+            </div>
+
+            <div class="side-section">
+                <div class="side-title">&#x1f3a8; Color</div>
+                <div class="color-grid" id="color-grid" role="radiogroup" aria-label="Color"></div>
+            </div>
+
+            <div class="side-section">
+                <div class="side-title">&#9889; Actions</div>
+                <div class="action-row">
+                    <button class="action-btn btn-undo" id="btn-undo" title="Undo (Ctrl+Z)">&#x21a9; Undo</button>
+                    <button class="action-btn btn-reset" id="btn-reset" title="Clear all">&#x1f504; Reset</button>
+                </div>
+                <div class="action-row" style="margin-top:4px">
+                    <button class="action-btn btn-del" id="btn-del-sel" title="Remove selected brick (Del)">&#x2715; Delete Sel</button>
+                </div>
+                <div class="action-row" style="margin-top:4px">
+                    <button class="action-btn btn-screenshot" id="btn-screenshot" title="Save screenshot">&#x1f4f7; Screenshot</button>
+                </div>
+            </div>
+
+            <div class="side-section">
+                <div class="side-title">&#x1f4be; Build</div>
+                <div class="action-row">
+                    <button class="action-btn btn-save" id="btn-save-build" title="Save current build">&#x1f4be; Save</button>
+                    <button class="action-btn btn-load" id="btn-load-build" title="Load a saved build">&#x1f4c2; Load</button>
+                </div>
+            </div>
+
+            <div class="side-section" id="instructions-panel">
+                <div class="side-title">&#x1f4d0; Build Steps</div>
+                <div id="step-nav" style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                    <button id="step-prev" style="background:#e8e8e8;border:none;border-radius:5px;padding:3px 8px;cursor:pointer;font-size:0.8rem;font-weight:700;">&#x25C0;</button>
+                    <span id="step-label" style="flex:1;text-align:center;font-size:0.7rem;font-weight:700;color:#333;">No steps</span>
+                    <button id="step-next" style="background:#e8e8e8;border:none;border-radius:5px;padding:3px 8px;cursor:pointer;font-size:0.8rem;font-weight:700;">&#x25B6;</button>
+                </div>
+                <input type="range" id="step-slider" min="0" max="0" value="0" style="width:100%;accent-color:var(--accent);margin-bottom:6px;">
+                <canvas id="step-canvas" width="218" height="218" style="width:100%;border-radius:5px;border:1px solid #e0e0e0;background:#fafafa;display:none;"></canvas>
+                <div id="step-info" style="margin-top:5px;font-size:0.65rem;color:#666;line-height:1.5;"></div>
+            </div>
+
+            <div class="side-section" id="stats-panel">
+                <div class="side-title stats-toggle" style="cursor:pointer;user-select:none;">&#x1f4ca; Statistics <span id="stats-chevron" style="margin-left:auto;font-size:0.8rem;transition:transform .2s;">&#x25BC;</span></div>
+                <div id="stats-summary" style="font-size:0.7rem;color:#777;margin-bottom:4px;">No bricks yet</div>
+                <div id="stats-detail" style="font-size:0.68rem;color:#555;line-height:1.6;"></div>
+            </div>
+        </aside>
+
+        <div id="viewport" role="img" aria-label="3D LEGO building viewport">
+            <canvas id="threejs-canvas" tabindex="0"></canvas>
+            <div id="loading"><div class="spinner"></div><p style="font-weight:700;color:#555;">Loading 3D Engine&hellip;</p></div>
+            <div id="brick-count">Bricks: 0</div>
+            <div id="sel-info"></div>
+            <div id="support-hint" aria-live="polite"></div>
+            <div id="placement-hint" aria-live="polite"></div>
+            <div id="shortcuts" aria-hidden="true">
+                <strong>Shortcuts</strong><br>
+                <kbd>V</kbd> View <kbd>P</kbd> Place <kbd>D</kbd> Delete <kbd>S</kbd> Select<br>
+                <kbd>R</kbd> Rotate <kbd>Ctrl+Z</kbd> Undo<br>
+                <kbd>&larr;&uarr;&darr;&rarr;</kbd> Move sel <kbd>Del</kbd> Remove<br>
+                <kbd>Drag</kbd> Orbit <kbd>Scroll</kbd> Zoom
+            </div>
+            <div id="minimap-container" aria-hidden="true"></div>
+            <button id="minimap-toggle" title="Toggle minimap">Map</button>
+
+            <div id="mobile-toolbar">
+                <button class="mtb-btn mtb-active-place" id="mtb-place" title="Place">Place</button>
+                <button class="mtb-btn" id="mtb-view" title="View">View</button>
+                <button class="mtb-btn" id="mtb-delete" title="Delete">Del</button>
+                <button class="mtb-btn" id="mtb-select" title="Select">Sel</button>
+                <button class="mtb-btn" id="mtb-undo" title="Undo">Undo</button>
+                <button class="mtb-color-btn" id="mtb-color" title="Color"></button>
+                <button class="mtb-btn" id="mtb-brick" title="Brick">1x1</button>
+                <span class="mtb-spacer"></span>
+                <button class="mtb-tools-btn" id="mtb-tools" title="Tools">Tools</button>
+            </div>
+            <!-- Mobile popups -->
+            <div class="mtb-color-popup hidden" id="mtb-color-popup"></div>
+            <div class="mtb-color-popup hidden" id="mtb-brick-popup" style="grid-template-columns:repeat(3,1fr);min-width:220px;"></div>
+        </div>
+
+        <div id="sidebar-backdrop"></div>
+    </main>
+
+    <!-- Save dialog -->
+    <div class="save-dialog-overlay" id="save-dialog-overlay">
+        <div class="save-dialog">
+            <h3>Save Build</h3>
+            <input type="text" id="save-dialog-name" placeholder="My Build" maxlength="50">
+            <div class="save-dialog-actions">
+                <button class="btn btn-secondary btn-sm" id="save-dialog-cancel">Cancel</button>
+                <button class="btn btn-primary btn-sm" id="save-dialog-confirm">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load dialog -->
+    <div class="save-dialog-overlay" id="load-dialog-overlay">
+        <div class="save-dialog">
+            <h3>Load Build</h3>
+            <div id="load-dialog-list" style="max-height:240px;overflow-y:auto;margin-bottom:1rem;"></div>
+            <div class="save-dialog-actions">
+                <button class="btn btn-secondary btn-sm" id="load-dialog-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial overlay -->
+    <div class="tutorial-overlay hidden" id="tutorial-overlay">
+        <div class="tutorial-card">
+            <h2>Welcome to LEGO Builder!</h2>
+            <p>Build anything you can imagine — brick by brick.</p>
+            <div class="tutorial-steps">
+                <div class="tutorial-step"><span class="tutorial-step-num">1</span> <strong>Orbit</strong> — Drag to rotate the camera around your build</div>
+                <div class="tutorial-step"><span class="tutorial-step-num">2</span> <strong>Place</strong> — Click a brick shape &amp; color, then click the grid to place</div>
+                <div class="tutorial-step"><span class="tutorial-step-num">3</span> <strong>Color</strong> — Pick from 24 classic LEGO colors in the sidebar</div>
+                <div class="tutorial-step"><span class="tutorial-step-num">4</span> <strong>Save</strong> — Save your creation and load it anytime</div>
+            </div>
+            <button class="tutorial-start-btn" id="tutorial-start">Start Building</button>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script src="js/state.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-auth.js"></script>
+    <script>
+        Shell.initNav('builder');
+        Shell.initAuth();
+        Shell.initFooter();
+
+        // Tutorial overlay — show on first visit
+        (function () {
+            if (localStorage.getItem('lego_builder_tutorial_done')) return;
+            var overlay = document.getElementById('tutorial-overlay');
+            var startBtn = document.getElementById('tutorial-start');
+            if (!overlay || !startBtn) return;
+            overlay.classList.remove('hidden');
+            startBtn.addEventListener('click', function () {
+                overlay.classList.add('hidden');
+                localStorage.setItem('lego_builder_tutorial_done', '1');
+            });
+        })();
+    </script>
+
+    <script type="module">
+        const DEBUG = false;
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        /* ═══════════════════════════════════════════
+           LEGO Colors — 16 common
+        ═══════════════════════════════════════════ */
+        const LEGO_COLORS = [
+            { name:'Bright Red',        hex:'#B40000' },
+            { name:'Bright Yellow',     hex:'#FFD700' },
+            { name:'Bright Blue',       hex:'#006CB7' },
+            { name:'Bright Green',      hex:'#00A850' },
+            { name:'White',             hex:'#F2F3F2' },
+            { name:'Black',             hex:'#1B2A34' },
+            { name:'Med Stone Grey',    hex:'#9BA19D' },
+            { name:'Dark Stone Grey',   hex:'#595D60' },
+            { name:'Bright Orange',     hex:'#FE8A18' },
+            { name:'Reddish Brown',     hex:'#5F3109' },
+            { name:'Medium Blue',       hex:'#68C3E2' },
+            { name:'Bright Purple',     hex:'#8E4285' },
+            { name:'Dark Green',        hex:'#184632' },
+            { name:'Lime',              hex:'#BBE90B' },
+            { name:'Tan',               hex:'#E3D4B1' },
+            { name:'Dark Red',          hex:'#720012' },
+        ];
+
+        /* ══ Constants ══ */
+        const BRICK_H     = 1.2;
+        const PLATE_H     = 0.4;
+        const STUD_RADIUS = 0.29;
+        const STUD_H      = 0.17;
+
+        /* ══ State ══ */
+        let mode           = 'place';
+        let currentColor   = LEGO_COLORS[0].hex;
+        let currentW = 1, currentD = 1, currentType = 'brick';
+        let placedBricks   = [];
+        let brickHistory   = [];
+        let selectedEntry  = null;
+
+        function typeLabel(t) {
+            const m = { brick:'Brick', plate:'Plate', tile:'Tile', slope:'Slope', round:'Round',
+                        wedge:'Wedge', arch:'Arch', decor:'Decor',
+                        inv_slope:'Inv.Slope', curve:'Curve', corner:'Corner', baseplate:'Baseplate',
+                        brick_side_stud:'Side Stud', curved_slope:'Curved Slope', technic_plate:'Tech.Plate' };
+            return m[t] || t;
+        }
+        function brickHeight(type) {
+            if (type === 'plate' || type === 'tile' || type === 'wedge' || type === 'decor' || type === 'curve' || type === 'technic_plate') return PLATE_H;
+            if (type === 'baseplate') return PLATE_H * 0.5;
+            return BRICK_H;
+        }
+
+        /* ═══════════════════════════════════════════
+           Stud configuration — real LEGO coupling logic
+        ═══════════════════════════════════════════ */
+        function getStudGridOffsets(entry) {
+            const w = entry.w, d = entry.d, t = entry.type;
+            const studs = [];
+            if (t === 'tile') return studs;
+            if (t === 'round') { studs.push({ gx: w / 2, gz: d / 2 }); return studs; }
+            if (t === 'slope') {
+                for (let xi = 0; xi < w; xi++) studs.push({ gx: xi + 0.5, gz: 0.5 });
+                return studs;
+            }
+            if (t === 'wedge') {
+                // Wedge: studs only on the flat-top portion (right side, full height)
+                for (let xi = 0; xi < w; xi++) {
+                    const xPos = xi + 0.5 - w / 2;
+                    if (xPos >= -w / 2 + 1 - 0.01) {
+                        for (let zi = 0; zi < d; zi++)
+                            studs.push({ gx: xi + 0.5, gz: zi + 0.5 });
+                    }
+                }
+                return studs;
+            }
+            if (t === 'arch') {
+                // Arch: studs on the two solid end pillars
+                for (let xi = 0; xi < w; xi++) {
+                    studs.push({ gx: xi + 0.5, gz: 0.5 });       // front row
+                    studs.push({ gx: xi + 0.5, gz: d - 0.5 });   // back row
+                }
+                return studs;
+            }
+            if (t === 'decor') {
+                studs.push({ gx: w / 2, gz: d / 2 });
+                return studs;
+            }
+            if (t === 'inv_slope') {
+                // Full grid on top (like a regular brick)
+                for (let xi = 0; xi < w; xi++)
+                    for (let zi = 0; zi < d; zi++)
+                        studs.push({ gx: xi + 0.5, gz: zi + 0.5 });
+                return studs;
+            }
+            if (t === 'curve') {
+                studs.push({ gx: w / 2, gz: d / 2 });
+                return studs;
+            }
+            if (t === 'corner') {
+                // L-shape: arm1 along Z at left edge (gx=0.5, all z), arm2 along X at bottom edge (gz=0.5, x from 1)
+                for (let zi = 0; zi < d; zi++) studs.push({ gx: 0.5, gz: zi + 0.5 });
+                for (let xi = 1; xi < w; xi++) studs.push({ gx: xi + 0.5, gz: 0.5 });
+                return studs;
+            }
+            if (t === 'baseplate') {
+                // Baseplate has full stud grid (functional studs for stacking)
+                for (let xi = 0; xi < w; xi++)
+                    for (let zi = 0; zi < d; zi++)
+                        studs.push({ gx: xi + 0.5, gz: zi + 0.5 });
+                return studs;
+            }
+            if (t === 'brick_side_stud') {
+                // Standard stud grid (side stud does not affect top studs)
+                for (let xi = 0; xi < w; xi++)
+                    for (let zi = 0; zi < d; zi++)
+                        studs.push({ gx: xi + 0.5, gz: zi + 0.5 });
+                return studs;
+            }
+            if (t === 'curved_slope') {
+                // Full grid on top curved surface
+                for (let xi = 0; xi < w; xi++)
+                    for (let zi = 0; zi < d; zi++)
+                        studs.push({ gx: xi + 0.5, gz: zi + 0.5 });
+                return studs;
+            }
+            if (t === 'technic_plate') {
+                // Standard stud grid (holes are offset, not replacing studs)
+                for (let xi = 0; xi < w; xi++)
+                    for (let zi = 0; zi < d; zi++)
+                        studs.push({ gx: xi + 0.5, gz: zi + 0.5 });
+                return studs;
+            }
+            for (let xi = 0; xi < w; xi++)
+                for (let zi = 0; zi < d; zi++)
+                    studs.push({ gx: xi + 0.5, gz: zi + 0.5 });
+            return studs;
+        }
+
+        function getStudWorldPositions(entry) {
+            const offsets = getStudGridOffsets(entry);
+            const topY = entry.posY + brickHeight(entry.type);
+            return offsets.map(o => ({ x: entry.cellX + o.gx, z: entry.cellZ + o.gz, y: topY }));
+        }
+
+        /* ══ Support detection ══ */
+        function checkSupport(cellX, cellZ, w, d, baseY) {
+            const provided = [];
+            for (const b of placedBricks) {
+                const bTop = b.posY + brickHeight(b.type);
+                if (Math.abs(bTop - baseY) > 0.005) continue;
+                const sp = getStudWorldPositions(b);
+                for (const s of sp) provided.push({ x: s.x, z: s.z, y: s.y, used: false });
+            }
+            let matched = 0;
+            const total = w * d;
+            const TOL = 0.05;
+            for (let xi = 0; xi < w; xi++) {
+                for (let zi = 0; zi < d; zi++) {
+                    const nx = cellX + xi + 0.5, nz = cellZ + zi + 0.5;
+                    let bestIdx = -1, bestDist = Infinity;
+                    for (let i = 0; i < provided.length; i++) {
+                        if (provided[i].used) continue;
+                        const dx = Math.abs(provided[i].x - nx);
+                        const dz = Math.abs(provided[i].z - nz);
+                        if (dx >= TOL || dz >= TOL) continue;
+                        const dist = dx * dx + dz * dz;
+                        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+                    }
+                    if (bestIdx >= 0) { provided[bestIdx].used = true; matched++; }
+                }
+            }
+            return { ratio: total > 0 ? matched / total : 1, matched, total };
+        }
+
+        /* ══ Scene setup ══ */
+        const viewport  = document.getElementById('viewport');
+        const canvasEl  = document.getElementById('threejs-canvas');
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xd8e8f6);
+        scene.fog = new THREE.FogExp2(0xd8e8f6, 0.008);
+
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 300);
+        camera.position.set(15, 17, 20);
+        camera.lookAt(0, 0, 0);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.minDistance = 3;
+        controls.maxDistance = 120;
+        // Allow full spherical orbit including below (no polar angle restriction)
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+        const sun = new THREE.DirectionalLight(0xfffbe6, 1.2);
+        sun.position.set(25, 40, 25);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(2048, 2048);
+        sun.shadow.camera.near = 1; sun.shadow.camera.far = 140;
+        sun.shadow.camera.left = sun.shadow.camera.bottom = -50;
+        sun.shadow.camera.right = sun.shadow.camera.top = 50;
+        scene.add(sun);
+        const fill = new THREE.DirectionalLight(0xddeeff, 0.3);
+        fill.position.set(-12, 15, -12);
+        scene.add(fill);
+
+        let gridHelper = new THREE.GridHelper(16, 16, 0x8aabb0, 0xb0c8d4);
+        gridHelper.position.y = 0;
+        scene.add(gridHelper);
+
+        /* ══ Dynamic grid update ══ */
+        let gridDebounceTimer = null;
+        function updateGrid() {
+            clearTimeout(gridDebounceTimer);
+            gridDebounceTimer = setTimeout(_updateGridNow, 300);
+        }
+        function _updateGridNow() {
+            if (placedBricks.length === 0) {
+                scene.remove(gridHelper);
+                gridHelper = new THREE.GridHelper(16, 16, 0x8aabb0, 0xb0c8d4);
+                gridHelper.position.y = 0;
+                scene.add(gridHelper);
+                return;
+            }
+            let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+            for (const b of placedBricks) {
+                minX = Math.min(minX, b.cellX);
+                maxX = Math.max(maxX, b.cellX + b.w);
+                minZ = Math.min(minZ, b.cellZ);
+                maxZ = Math.max(maxZ, b.cellZ + b.d);
+            }
+            const padding = 8;
+            const size = Math.max(16, Math.max(maxX - minX + padding * 2, maxZ - minZ + padding * 2));
+            const divisions = Math.min(size, 50);
+            scene.remove(gridHelper);
+            gridHelper = new THREE.GridHelper(size, divisions, 0x8aabb0, 0xb0c8d4);
+            gridHelper.position.y = 0;
+            scene.add(gridHelper);
+        }
+
+        /* ══ Orthographic camera for minimap ══ */
+        const MM_SIZE = 150;
+        let minimapOn = true;
+        const orthoSize = 30;
+        const orthoCamera = new THREE.OrthographicCamera(-orthoSize, orthoSize, orthoSize, -orthoSize, 0.1, 200);
+        orthoCamera.position.set(0, 60, 0);
+        orthoCamera.up.set(0, 0, -1);
+        orthoCamera.lookAt(0, 0, 0);
+
+        function updateOrthoCamera() {
+            if (placedBricks.length === 0) {
+                orthoCamera.left = -orthoSize; orthoCamera.right = orthoSize;
+                orthoCamera.top = orthoSize; orthoCamera.bottom = -orthoSize;
+            } else {
+                let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+                for (const b of placedBricks) {
+                    minX = Math.min(minX, b.cellX); maxX = Math.max(maxX, b.cellX + b.w);
+                    minZ = Math.min(minZ, b.cellZ); maxZ = Math.max(maxZ, b.cellZ + b.d);
+                }
+                const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
+                const span = Math.max(maxX - minX, maxZ - minZ, 6) * 0.7 + 4;
+                orthoCamera.left = -span; orthoCamera.right = span;
+                orthoCamera.top = span; orthoCamera.bottom = -span;
+                orthoCamera.position.set(cx, 60, cz);
+                orthoCamera.lookAt(cx, 0, cz);
+            }
+            orthoCamera.updateProjectionMatrix();
+        }
+
+        const groundPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(500, 500),
+            new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide })
+        );
+        groundPlane.rotation.x = -Math.PI / 2;
+        groundPlane.position.y = 0;
+        groundPlane.userData.isGround = true;
+        scene.add(groundPlane);
+
+        const ghostGroup = new THREE.Group();
+        scene.add(ghostGroup);
+
+        /* ═══════════════════════════════════════════
+           InstancedMesh Stud Renderer — batched draw calls
+        ═══════════════════════════════════════════ */
+        const StudRenderer = {
+            STUD_GEO: null,
+            meshes: new Map(),
+            group: null,
+
+            init() {
+                this.STUD_GEO = new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14);
+                this.group = new THREE.Group();
+                this.group.name = '__studs__';
+                scene.add(this.group);
+            },
+
+            rebuildAll() {
+                for (const [, im] of this.meshes) {
+                    this.group.remove(im);
+                    im.dispose();
+                }
+                this.meshes.clear();
+
+                const byColor = {};
+                for (const b of placedBricks) {
+                    if (b.type === 'baseplate') continue; // baseplates use decorative studs (ghosts only)
+                    const offsets = getStudGridOffsets(b);
+                    if (offsets.length === 0) continue;
+                    const topY = b.posY + brickHeight(b.type);
+                    const studColorHex = '#' + new THREE.Color(b.color).multiplyScalar(0.85).getHexString();
+                    if (!byColor[studColorHex]) byColor[studColorHex] = [];
+                    const arr = byColor[studColorHex];
+                    for (const o of offsets) {
+                        arr.push({ x: b.cellX + o.gx, y: topY + STUD_H / 2, z: b.cellZ + o.gz });
+                    }
+                }
+
+                const dummy = new THREE.Object3D();
+                for (const [colorHex, positions] of Object.entries(byColor)) {
+                    const mat = new THREE.MeshLambertMaterial({ color: colorHex });
+                    const im = new THREE.InstancedMesh(this.STUD_GEO, mat, positions.length);
+                    im.castShadow = true;
+                    for (let i = 0; i < positions.length; i++) {
+                        dummy.position.set(positions[i].x, positions[i].y, positions[i].z);
+                        dummy.updateMatrix();
+                        im.setMatrixAt(i, dummy.matrix);
+                    }
+                    im.instanceMatrix.needsUpdate = true;
+                    this.meshes.set(colorHex, im);
+                    this.group.add(im);
+                }
+            },
+
+            dispose() {
+                for (const [, im] of this.meshes) {
+                    this.group.remove(im);
+                    im.dispose();
+                }
+                this.meshes.clear();
+                if (this.STUD_GEO) { this.STUD_GEO.dispose(); this.STUD_GEO = null; }
+            }
+        };
+        StudRenderer.init();
+
+        const projPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(1, 1),
+            new THREE.MeshBasicMaterial({ color:0xff0000, transparent:true, opacity:0.35, side:THREE.DoubleSide, depthWrite:false })
+        );
+        projPlane.rotation.x = -Math.PI / 2;
+        projPlane.position.y = 0.008;
+        projPlane.visible = false;
+        scene.add(projPlane);
+
+        const hlEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1));
+        const hlLine = new THREE.LineSegments(hlEdges, new THREE.LineBasicMaterial({ color:0xffaa00, transparent:true, opacity:0.85, depthTest:true }));
+        hlLine.visible = false;
+        scene.add(hlLine);
+
+        /* ═══════════════════════════════════════════
+           Mesh builders — per shape type
+        ═══════════════════════════════════════════ */
+        function mkMat(colorHex, opacity) {
+            return new THREE.MeshLambertMaterial({ color: colorHex, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+        }
+
+        function addStuds(grp, w, d, y, colorHex, opacity) {
+            // Studs are now rendered via StudRenderer (InstancedMesh batched)
+            // This function kept as no-op for ghost bricks only
+            if (opacity >= 1) return; // no-op for solid bricks (studs batched in StudRenderer)
+            const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+            const sm = new THREE.MeshLambertMaterial({ color:studColor, transparent:opacity<1, opacity, depthWrite:opacity>=1 });
+            const sg = new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14);
+            for (let xi = 0; xi < w; xi++) {
+                for (let zi = 0; zi < d; zi++) {
+                    const s = new THREE.Mesh(sg, sm);
+                    s.position.set(xi - (w - 1) / 2, y + STUD_H / 2, zi - (d - 1) / 2);
+                    s.castShadow = opacity >= 1;
+                    grp.add(s);
+                }
+            }
+        }
+
+        function buildRect(w, d, h, colorHex, opacity, hasStuds) {
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const body = new THREE.Mesh(new THREE.BoxGeometry(w * 0.97, h * 0.97, d * 0.97), mat);
+            body.position.y = h / 2;
+            body.castShadow = opacity >= 1;
+            body.receiveShadow = true;
+            grp.add(body);
+            if (hasStuds && opacity < 1) addStuds(grp, w, d, h, colorHex, opacity);
+            return grp;
+        }
+
+        function buildSlope(w, d, colorHex, opacity) {
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = BRICK_H;
+            // LEGO standard: w=width(X), d=depth(Z), h=BRICK_H(Y)
+            // Cross-section in ZY plane: slope descends from back(z=-d/2, full h) to front(z=+d/2, ground)
+            // Using ExtrudeGeometry: shape XY → depth×height, extrude Z → width, then rotate
+            const shape = new THREE.Shape();
+            shape.moveTo(d / 2, 0);        // front-bottom
+            shape.lineTo(-d / 2, 0);       // back-bottom
+            shape.lineTo(-d / 2, h);       // back-top (vertical back wall)
+            shape.closePath();              // slope face: back-top → front-bottom
+            const extConf = { steps: 1, depth: w * 0.97, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 };
+            const geo = new THREE.ExtrudeGeometry(shape, extConf);
+            geo.translate(0, 0, -w * 0.97 / 2);
+            // Rotate -90° around Y: local X→world Z, local Z→world X
+            geo.rotateY(-Math.PI / 2);
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = opacity >= 1;
+            mesh.receiveShadow = true;
+            grp.add(mesh);
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                // Ghost studs
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+                const sm = new THREE.MeshLambertMaterial({ color: studColor, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+                for (let xi = 0; xi < w; xi++) {
+                    const stud = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sm);
+                    stud.position.set(xi + 0.5 - w / 2, h + STUD_H / 2, -d / 2 + 0.5);
+                    stud.castShadow = opacity >= 1;
+                    grp.add(stud);
+                }
+            }
+            return grp;
+        }
+
+        function buildRound(w, d, colorHex, opacity) {
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const radius = (Math.max(w, d) * 0.97) / 2;
+            const h = BRICK_H;
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, h * 0.97, 24), mat);
+            body.position.y = h / 2;
+            body.castShadow = opacity >= 1;
+            body.receiveShadow = true;
+            grp.add(body);
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+                const sm = new THREE.MeshLambertMaterial({ color:studColor, transparent:opacity<1, opacity, depthWrite:opacity>=1 });
+                const stud = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sm);
+                stud.position.y = h + STUD_H / 2;
+                stud.castShadow = opacity >= 1;
+                grp.add(stud);
+            }
+            return grp;
+        }
+
+        function buildWedge(w, d, colorHex, opacity) {
+            // Wedge plate: full-height rectangular part + 45° slope
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = PLATE_H;
+            // Pentagon shape: left side is full height, right side slopes down
+            const shape = new THREE.Shape();
+            shape.moveTo(-w / 2, 0);           // bottom-left
+            shape.lineTo(w / 2, 0);             // bottom-right
+            shape.lineTo(w / 2, h);             // right wall full height
+            shape.lineTo(-w / 2 + 1, h);        // top: slope starts 1 stud from left edge
+            shape.closePath();                   // diagonal back to bottom-left
+            const extConf = { steps: 1, depth: d * 0.97, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 };
+            const geo = new THREE.ExtrudeGeometry(shape, extConf);
+            geo.translate(0, 0, -d / 2 * 0.97);
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = opacity >= 1;
+            mesh.receiveShadow = true;
+            grp.add(mesh);
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                // Ghost studs only on the flat top portion (right side, full height)
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+                const sm = new THREE.MeshLambertMaterial({ color: studColor, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+                for (let xi = 0; xi < w; xi++) {
+                    const xPos = xi + 0.5 - w / 2;
+                    if (xPos >= -w / 2 + 1 - 0.01) {
+                        for (let zi = 0; zi < d; zi++) {
+                            const stud = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sm);
+                            stud.position.set(xPos, h + STUD_H / 2, zi + 0.5 - d / 2);
+                            stud.castShadow = opacity >= 1;
+                            grp.add(stud);
+                        }
+                    }
+                }
+            }
+            return grp;
+        }
+
+        function buildArch(w, d, colorHex, opacity) {
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = BRICK_H;
+            const pillarW = 1;  // each side pillar is 1 stud wide
+            // Left pillar
+            const lGeo = new THREE.BoxGeometry(w * 0.97, h * 0.97, pillarW * 0.97);
+            const lMesh = new THREE.Mesh(lGeo, mat);
+            lMesh.position.set(0, h / 2, -(d / 2 - pillarW / 2));
+            lMesh.castShadow = opacity >= 1; lMesh.receiveShadow = true;
+            grp.add(lMesh);
+            // Right pillar
+            const rMesh = new THREE.Mesh(lGeo, mat);
+            rMesh.position.set(0, h / 2, (d / 2 - pillarW / 2));
+            rMesh.castShadow = opacity >= 1; rMesh.receiveShadow = true;
+            grp.add(rMesh);
+            // Top beam
+            const beamD = d - 2 * pillarW;
+            if (beamD > 0) {
+                const beamH = h * 0.35;
+                const bGeo = new THREE.BoxGeometry(w * 0.97, beamH, beamD * 0.97);
+                const bMesh = new THREE.Mesh(bGeo, mat);
+                bMesh.position.set(0, h - beamH / 2, 0);
+                bMesh.castShadow = opacity >= 1; bMesh.receiveShadow = true;
+                grp.add(bMesh);
+            }
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                // Ghost studs only on front and back pillar rows
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+                const sm = new THREE.MeshLambertMaterial({ color: studColor, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+                for (let xi = 0; xi < w; xi++) {
+                    // Back pillar row (z = -d/2 + 0.5)
+                    const stud1 = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sm);
+                    stud1.position.set(xi + 0.5 - w / 2, h + STUD_H / 2, -d / 2 + 0.5);
+                    stud1.castShadow = opacity >= 1;
+                    grp.add(stud1);
+                    // Front pillar row (z = d/2 - 0.5)
+                    const stud2 = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sm);
+                    stud2.position.set(xi + 0.5 - w / 2, h + STUD_H / 2, d / 2 - 0.5);
+                    stud2.castShadow = opacity >= 1;
+                    grp.add(stud2);
+                }
+            }
+            return grp;
+        }
+
+        function buildDecor(w, d, colorHex, opacity) {
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = PLATE_H;
+            // Base plate
+            const base = new THREE.Mesh(new THREE.BoxGeometry(w * 0.97, h * 0.97, d * 0.97), mat);
+            base.position.y = h / 2;
+            base.castShadow = opacity >= 1; base.receiveShadow = true;
+            grp.add(base);
+            // Decorative cone (tree-like) on top
+            const coneH = 0.8;
+            const coneR = Math.min(w, d) * 0.35;
+            const coneMat = new THREE.MeshLambertMaterial({ color: new THREE.Color(colorHex).multiplyScalar(0.75), transparent: opacity<1, opacity, depthWrite: opacity>=1 });
+            const cone = new THREE.Mesh(new THREE.ConeGeometry(coneR, coneH, 8), coneMat);
+            cone.position.y = h + coneH / 2;
+            cone.castShadow = opacity >= 1;
+            grp.add(cone);
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                // Ghost stud on top of cone
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+                const sm = new THREE.MeshLambertMaterial({ color:studColor, transparent:opacity<1, opacity, depthWrite:opacity>=1 });
+                const stud = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS * 0.7, STUD_RADIUS * 0.7, STUD_H * 0.7, 10), sm);
+                stud.position.y = h + coneH + STUD_H * 0.35;
+                grp.add(stud);
+            }
+            return grp;
+        }
+
+        function buildInvSlope(w, d, colorHex, opacity) {
+            // Inverted slope (3044): pentagonal cross-section with inner concave 45° slope
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = BRICK_H;
+            // Pentagonal shape in ZY plane (Z horizontal, Y vertical):
+            //   back wall full height, top full width,
+            //   front wall upper half only, 45° slope inward to bottom
+            const shape = new THREE.Shape();
+            shape.moveTo(-d / 2, 0);          // back bottom
+            shape.lineTo(-d / 2, h);          // back top
+            shape.lineTo( d / 2, h);          // front top
+            shape.lineTo( d / 2, h / 2);      // front wall middle (slope start)
+            shape.lineTo( d / 2 - h / 2, 0);  // slope bottom (inner concave, 45°)
+            shape.closePath();
+            const extConf = { steps: 1, depth: w * 0.97, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 };
+            const geo = new THREE.ExtrudeGeometry(shape, extConf);
+            geo.translate(0, 0, -w * 0.97 / 2);
+            geo.rotateY(-Math.PI / 2);
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = opacity >= 1;
+            mesh.receiveShadow = true;
+            grp.add(mesh);
+            // Studs on full top surface (rendered via StudRenderer for solid bricks)
+            if (opacity < 1) addStuds(grp, w, d, h, colorHex, opacity);
+            return grp;
+        }
+
+        function buildCurve(w, d, colorHex, opacity) {
+            // Curved plate (11476): flat base with a gentle elliptical curve on top
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = PLATE_H;
+            const baseH = h * 0.8;   // flat portion height
+            const curveH = h * 0.2;  // gentle curve height
+            // Cross-section in XY: rectangle base + flattened semi-ellipse on top
+            const shape = new THREE.Shape();
+            shape.moveTo(-w / 2, 0);
+            shape.lineTo( w / 2, 0);
+            shape.lineTo( w / 2, baseH);
+            // Flattened semi-ellipse: full width, very gentle height
+            shape.absellipse(0, baseH, w * 0.5, curveH, 0, Math.PI, false, 0);
+            shape.closePath();
+            const extConf = { steps: 1, depth: d * 0.97, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 };
+            const geo = new THREE.ExtrudeGeometry(shape, extConf);
+            geo.translate(0, 0, -d * 0.97 / 2);
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = opacity >= 1;
+            mesh.receiveShadow = true;
+            grp.add(mesh);
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                // Ghost stud on top center
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+                const sm = new THREE.MeshLambertMaterial({ color: studColor, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+                const stud = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sm);
+                stud.position.y = h + STUD_H / 2;
+                stud.castShadow = opacity >= 1;
+                grp.add(stud);
+            }
+            return grp;
+        }
+
+        function buildSideStudBrick(w, d, colorHex, opacity) {
+            // Brick with side stud (3622): regular brick + 1 stud protruding from center of long side
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = BRICK_H;
+            const body = new THREE.Mesh(new THREE.BoxGeometry(w * 0.97, h * 0.97, d * 0.97), mat);
+            body.position.y = h / 2;
+            body.castShadow = opacity >= 1; body.receiveShadow = true;
+            grp.add(body);
+            // Side stud protruding from center of right face (always part of body mesh)
+            const sideStudMat = new THREE.MeshLambertMaterial({
+                color: new THREE.Color(colorHex).multiplyScalar(0.85),
+                transparent: opacity < 1, opacity, depthWrite: opacity >= 1
+            });
+            const sideStud = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sideStudMat);
+            sideStud.rotation.z = Math.PI / 2;
+            sideStud.position.set(w / 2, h / 2, 0);
+            sideStud.castShadow = opacity >= 1;
+            grp.add(sideStud);
+            // Top studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) addStuds(grp, w, d, h, colorHex, opacity);
+            return grp;
+        }
+
+        function buildCurvedSlope(w, d, colorHex, opacity) {
+            // Curved slope brick (66956): back wall full height, top curves down toward front
+            // Uses quadratic Bezier: P0(-d/2,h) → CP(0,h) → P2(d/2,0) — always stays bounded
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = BRICK_H;
+            const gap = 0.97;
+            const hw = w * gap / 2;
+            const hd = d * gap / 2;
+            const hh = h * gap;
+
+            // Cross-section shape in XY plane (X=depth, Y=height)
+            const shape = new THREE.Shape();
+            shape.moveTo(-hd, 0);                          // back-bottom
+            shape.lineTo(-hd, hh);                         // back wall (vertical)
+            shape.quadraticCurveTo(0, hh, hd, 0);          // convex curve to front-bottom
+            shape.lineTo(-hd, 0);                          // close along bottom
+
+            const extConf = { steps: 1, depth: w * gap, bevelEnabled: false };
+            const geo = new THREE.ExtrudeGeometry(shape, extConf);
+            geo.translate(0, 0, -w * gap / 2);
+            geo.rotateY(-Math.PI / 2);
+
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = opacity >= 1; mesh.receiveShadow = true;
+            grp.add(mesh);
+
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                // Ghost studs along Bezier curve
+                const CPy = h;
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+                const sm = new THREE.MeshLambertMaterial({ color:studColor, transparent:opacity<1, opacity, depthWrite:opacity>=1 });
+                for (let xi = 0; xi < w; xi++) {
+                    for (let zi = 0; zi < d; zi++) {
+                        const zLocal = zi + 0.5 - d / 2;
+                        if (zLocal <= -d/2 + 0.01) continue;
+                        const t = (zLocal + d / 2) / d;
+                        const t1 = 1 - t;
+                        const yCurve = h * t1 * t1 + 2 * CPy * t1 * t;
+                        if (yCurve < 0.1) continue;
+                        const stud = new THREE.Mesh(
+                            new THREE.CylinderGeometry(STUD_RADIUS * 0.8, STUD_RADIUS * 0.8, STUD_H * 0.7, 12), sm
+                        );
+                        stud.position.set(xi + 0.5 - w / 2, yCurve + STUD_H * 0.35, zLocal);
+                        const dydt = 2 * h * (t - 1) + 2 * CPy * (1 - 2 * t);
+                        const dzdt = d;
+                        stud.rotation.x = -Math.atan(dydt / dzdt);
+                        stud.castShadow = opacity >= 1;
+                        grp.add(stud);
+                    }
+                }
+            }
+            return grp;
+        }
+
+        function buildTechnicPlate(w, d, colorHex, opacity) {
+            // Technic plate with holes (3709): plate with circular Technic pin holes
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = PLATE_H;
+            // Shape: rectangle with circular holes
+            const shape = new THREE.Shape();
+            shape.moveTo(-w / 2, -d / 2);
+            shape.lineTo( w / 2, -d / 2);
+            shape.lineTo( w / 2,  d / 2);
+            shape.lineTo(-w / 2,  d / 2);
+            shape.closePath();
+            // Add holes between studs: 3 holes along center line for 2×4 plate
+            const holeR = STUD_RADIUS * 0.75;
+            for (let zi = 0; zi < d - 1; zi++) {
+                const hole = new THREE.Path();
+                hole.absarc(0, zi + 1 - d / 2, holeR, 0, Math.PI * 2, true);
+                shape.holes.push(hole);
+            }
+            const extConf = { steps: 1, depth: h * 0.97, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 };
+            const geo = new THREE.ExtrudeGeometry(shape, extConf);
+            geo.translate(0, 0, 0);
+            geo.rotateX(-Math.PI / 2);
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = opacity >= 1; mesh.receiveShadow = true;
+            grp.add(mesh);
+            // Top studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) addStuds(grp, w, d, h, colorHex, opacity);
+            return grp;
+        }
+
+        function buildCorner(w, d, colorHex, opacity) {
+            // L-shaped corner brick: 2×2 footprint with top-right corner missing
+            // Built from two BoxGeometry pieces (reliable) instead of ExtrudeGeometry
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = BRICK_H;
+            // Arm1: left column — occupies full depth, width=1, starting at x = -w/2
+            const arm1W = 0.97;
+            const arm1D = d * 0.97;
+            const arm1 = new THREE.Mesh(new THREE.BoxGeometry(arm1W, h * 0.97, arm1D), mat);
+            arm1.position.set(-w / 2 + 0.5, h * 0.97 / 2, 0);
+            arm1.castShadow = opacity >= 1;
+            arm1.receiveShadow = true;
+            grp.add(arm1);
+            // Arm2: bottom row — extends from arm1's right edge to +w/2, depth=1
+            const arm2W = (w - 1) * 0.97;
+            const arm2D = 0.97;
+            const arm2 = new THREE.Mesh(new THREE.BoxGeometry(arm2W, h * 0.97, arm2D), mat);
+            // Arm2 x-position: starts at arm1 right edge, centered on remaining width
+            arm2.position.set(-w / 2 + 1 + (w - 1) / 2, h * 0.97 / 2, -d / 2 + 0.5);
+            arm2.castShadow = opacity >= 1;
+            arm2.receiveShadow = true;
+            grp.add(arm2);
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                // Ghost studs
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.85);
+                const sm = new THREE.MeshLambertMaterial({ color: studColor, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+                for (let zi = 0; zi < d; zi++) {
+                    const stud = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sm);
+                    stud.position.set(-w / 2 + 0.5, h + STUD_H / 2, -d / 2 + zi + 0.5);
+                    stud.castShadow = opacity >= 1;
+                    grp.add(stud);
+                }
+                for (let xi = 1; xi < w; xi++) {
+                    const stud = new THREE.Mesh(new THREE.CylinderGeometry(STUD_RADIUS, STUD_RADIUS, STUD_H, 14), sm);
+                    stud.position.set(-w / 2 + xi + 0.5, h + STUD_H / 2, -d / 2 + 0.5);
+                    stud.castShadow = opacity >= 1;
+                    grp.add(stud);
+                }
+            }
+            return grp;
+        }
+
+        function buildBaseplate(w, d, colorHex, opacity) {
+            // Baseplate: very thin platform with decorative stud grid
+            const grp = new THREE.Group();
+            const mat = mkMat(colorHex, opacity);
+            const h = PLATE_H * 0.5; // half plate height — thinner than regular plate
+            const body = new THREE.Mesh(new THREE.BoxGeometry(w * 0.99, h * 0.97, d * 0.99), mat);
+            body.position.y = h / 2;
+            body.castShadow = opacity >= 1; body.receiveShadow = true;
+            grp.add(body);
+            // Studs rendered via StudRenderer for solid bricks
+            if (opacity < 1) {
+                // Ghost decorative stud grid on top (smaller than normal studs)
+                const studColor = new THREE.Color(colorHex).multiplyScalar(0.9);
+                const sm = new THREE.MeshLambertMaterial({ color: studColor, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+                const smallR = STUD_RADIUS * 0.6;
+                const smallH = STUD_H * 0.4;
+                if (w * d < 1024) {
+                    for (let xi = 0; xi < w; xi++) {
+                        for (let zi = 0; zi < d; zi++) {
+                            const stud = new THREE.Mesh(new THREE.CylinderGeometry(smallR, smallR, smallH, 8), sm);
+                            stud.position.set(xi + 0.5 - w / 2, h + smallH / 2, zi + 0.5 - d / 2);
+                            grp.add(stud);
+                        }
+                    }
+                }
+            }
+            return grp;
+        }
+
+        function buildBrickMesh(w, d, colorHex, type, opacity = 1) {
+            switch (type) {
+                case 'brick':    return buildRect(w, d, BRICK_H, colorHex, opacity, true);
+                case 'plate':    return buildRect(w, d, PLATE_H, colorHex, opacity, true);
+                case 'tile':     return buildRect(w, d, PLATE_H, colorHex, opacity, false);
+                case 'slope':    return buildSlope(w, d, colorHex, opacity);
+                case 'round':    return buildRound(w, d, colorHex, opacity);
+                case 'wedge':    return buildWedge(w, d, colorHex, opacity);
+                case 'arch':     return buildArch(w, d, colorHex, opacity);
+                case 'decor':    return buildDecor(w, d, colorHex, opacity);
+                case 'inv_slope':return buildInvSlope(w, d, colorHex, opacity);
+                case 'curve':    return buildCurve(w, d, colorHex, opacity);
+                case 'corner':   return buildCorner(w, d, colorHex, opacity);
+                case 'baseplate':return buildBaseplate(w, d, colorHex, opacity);
+                case 'brick_side_stud': return buildSideStudBrick(w, d, colorHex, opacity);
+                case 'curved_slope': return buildCurvedSlope(w, d, colorHex, opacity);
+                case 'technic_plate': return buildTechnicPlate(w, d, colorHex, opacity);
+                default:         return buildRect(w, d, BRICK_H, colorHex, opacity, true);
+            }
+        }
+
+        /* ═══════════════════════════════════════════
+           Placement helpers — Y-based stacking
+        ═══════════════════════════════════════════ */
+        function brickTopY(b) { return b.posY + brickHeight(b.type); }
+
+        function getBaseY(cellX, cellZ, w, d, excludeEntry = null) {
+            let maxTop = 0;
+            for (const b of placedBricks) {
+                if (b === excludeEntry) continue;
+                if (cellX + w <= b.cellX || b.cellX + b.w <= cellX) continue;
+                if (cellZ + d <= b.cellZ || b.cellZ + b.d <= cellZ) continue;
+                maxTop = Math.max(maxTop, brickTopY(b));
+            }
+            return maxTop;
+        }
+
+        function hasBrickAbove(entry) {
+            const al = entry.posY + brickHeight(entry.type);
+            for (const b of placedBricks) {
+                if (b === entry) continue;
+                if (entry.cellX + entry.w <= b.cellX || b.cellX + b.w <= entry.cellX) continue;
+                if (entry.cellZ + entry.d <= b.cellZ || b.cellZ + b.d <= entry.cellZ) continue;
+                const dist = b.posY - al;
+                if (Math.abs(dist) < 0.01) return true;
+            }
+            return false;
+        }
+
+        function has3DOverlap(cellX, cellZ, baseY, w, d, type, excludeEntry) {
+            const newBottom = baseY;
+            const newTop = baseY + brickHeight(type);
+            for (const b of placedBricks) {
+                if (b === excludeEntry) continue;
+                if (cellX + w <= b.cellX || b.cellX + b.w <= cellX) continue;
+                if (cellZ + d <= b.cellZ || b.cellZ + b.d <= cellZ) continue;
+                const bTop = brickTopY(b);
+                const bBot = b.posY;
+                if (newBottom < bTop - 0.005 && newTop > bBot + 0.005) return true;
+            }
+            return false;
+        }
+
+        /* ══ Place / Remove ══ */
+        function refreshAfterMutation() {
+            StudRenderer.rebuildAll();
+            updateGrid();
+        }
+
+        function placeBrick(cellX, cellZ) {
+            const baseY = getBaseY(cellX, cellZ, currentW, currentD);
+            if (has3DOverlap(cellX, cellZ, baseY, currentW, currentD, currentType, null)) { flash('⚠ Occupied'); return; }
+            if (baseY > 80) return;
+
+            const sup = checkSupport(cellX, cellZ, currentW, currentD, baseY);
+            if (sup.matched < 1 && baseY > 0.01) { flash('⚠ No stud support'); return; }
+
+            const mesh = buildBrickMesh(currentW, currentD, currentColor, currentType);
+            mesh.position.set(cellX + currentW / 2, baseY, cellZ + currentD / 2);
+            scene.add(mesh);
+
+            const entry = { mesh, cellX, cellZ, posY: baseY, w:currentW, d:currentD, type:currentType, color:currentColor };
+            placedBricks.push(entry);
+            brickHistory.push(entry);
+            currentStepIdx = buildLayerSteps().length - 1;  // auto-advance to newest layer
+            refreshAfterMutation();
+            updateCount();
+        }
+
+        function disposeMesh(mesh) {
+            mesh.traverse(c => {
+                if (c.geometry) c.geometry.dispose();
+                if (c.material) {
+                    if (Array.isArray(c.material)) c.material.forEach(m => m.dispose());
+                    else c.material.dispose();
+                }
+            });
+        }
+
+        function removeBrick(entry) {
+            if (entry === selectedEntry) clearSelection();
+            scene.remove(entry.mesh);
+            disposeMesh(entry.mesh);
+            placedBricks = placedBricks.filter(b => b !== entry);
+            brickHistory  = brickHistory.filter(b => b !== entry);
+            refreshAfterMutation();
+            updateCount();
+        }
+
+        function undoLast() { if (brickHistory.length) removeBrick(brickHistory[brickHistory.length - 1]); }
+
+        function resetAll() {
+            clearSelection();
+            ghostGroup.clear();
+            projPlane.visible = false;
+            const snap = [...placedBricks];
+            for (const entry of snap) { scene.remove(entry.mesh); disposeMesh(entry.mesh); }
+            placedBricks = []; brickHistory = [];
+            refreshAfterMutation();
+            updateCount();
+        }
+
+        function updateCount() {
+            document.getElementById('brick-count').textContent = 'Bricks: ' + placedBricks.length;
+            updateLayerUI();
+            renderStatsPanel();
+        }
+
+        /* ══ Build Steps (Step-by-Step Instructions) ══ */
+        let currentStepIdx = 0;   // index into layerSteps array
+
+        /**
+         * Build a sorted array of layer-steps from brickHistory.
+         * Each step = { posY: number, bricks: [...] }
+         * posY values within 0.05 of each other are merged.
+         * Steps are sorted bottom-to-top.
+         */
+        function buildLayerSteps() {
+            if (!brickHistory.length) return [];
+            const map = {};
+            for (const b of brickHistory) {
+                const key = (Math.round(b.posY / 0.05) * 0.05).toFixed(2);
+                if (!map[key]) map[key] = { posY: parseFloat(key), bricks: [] };
+                map[key].bricks.push(b);
+            }
+            return Object.values(map).sort((a, b) => a.posY - b.posY);
+        }
+
+        /* Utility: lighten a hex color for ghost bricks */
+        function lightenColor(hex, amount) {
+            const num = parseInt(hex.replace('#', ''), 16);
+            const r = Math.min(255, ((num >> 16) & 255) + Math.round(255 * amount)) | 0;
+            const g = Math.min(255, ((num >> 8) & 255) + Math.round(255 * amount)) | 0;
+            const b = Math.min(255, (num & 255) + Math.round(255 * amount)) | 0;
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        function darkenColor(hex, amount) {
+            const num = parseInt(hex.replace('#', ''), 16);
+            const r = Math.max(0, ((num >> 16) & 255) * (1 - amount)) | 0;
+            const g = Math.max(0, ((num >> 8) & 255) * (1 - amount)) | 0;
+            const b = Math.max(0, (num & 255) * (1 - amount)) | 0;
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        /**
+         * Draw one brick (footprint only) onto a 2D canvas context.
+         * @param {CanvasRenderingContext2D} ctx
+         * @param {object} b     brick entry
+         * @param {number} scale cells → pixels
+         * @param {number} offX  x offset in pixels
+         * @param {number} offZ  z offset in pixels (z maps to canvas Y)
+         * @param {boolean} highlight  true = active brick (solid + strong border), false = ghost
+         */
+        function drawBrickOnCanvas(ctx, b, scale, offX, offZ, highlight) {
+            const px = b.cellX * scale + offX;
+            const pz = b.cellZ * scale + offZ;
+            const pw = b.w * scale;
+            const pd = b.d * scale;
+
+            let fillColor, strokeColor, lineW, dotAlpha;
+            if (highlight) {
+                fillColor   = b.color;
+                strokeColor = darkenColor(b.color, 0.45);
+                lineW       = 2.5;
+                dotAlpha    = 1;
+            } else {
+                fillColor   = lightenColor(b.color, 0.55);
+                strokeColor = lightenColor(b.color, 0.30);
+                lineW       = 0.8;
+                dotAlpha    = 0.5;
+            }
+
+            ctx.globalAlpha = highlight ? 1 : 0.45;
+
+            if (b.type === 'round') {
+                const r = Math.max(pw, pd) / 2;
+                const cx = px + pw / 2, cz = pz + pd / 2;
+                ctx.beginPath(); ctx.arc(cx, cz, r * 0.96, 0, Math.PI * 2);
+                ctx.fillStyle = fillColor; ctx.fill();
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW; ctx.stroke();
+                // Center stud dot
+                ctx.globalAlpha = highlight ? dotAlpha : 0.3;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                ctx.beginPath(); ctx.arc(cx, cz, Math.max(1.5, r * 0.2), 0, Math.PI * 2); ctx.fill();
+            } else if (b.type === 'wedge') {
+                // Triangle footprint
+                ctx.fillStyle = fillColor;
+                ctx.beginPath();
+                ctx.moveTo(px, pz + pd);
+                ctx.lineTo(px + pw, pz + pd);
+                ctx.lineTo(px + pw, pz);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW; ctx.stroke();
+                // Diagonal marker
+                ctx.globalAlpha = highlight ? 0.5 : 0.2;
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath(); ctx.moveTo(px, pz + pd); ctx.lineTo(px + pw, pz); ctx.stroke();
+                ctx.setLineDash([]);
+                // Stud dots on full grid
+                ctx.globalAlpha = highlight ? dotAlpha : 0.25;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                for (let xi = 0; xi < b.w; xi++) {
+                    for (let zi = 0; zi < b.d; zi++) {
+                        const dotR = Math.max(1.2, scale * 0.22);
+                        ctx.beginPath();
+                        ctx.arc(px + (xi + 0.5) * scale, pz + (zi + 0.5) * scale, dotR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            } else if (b.type === 'arch') {
+                // Two pillars + top beam outline
+                const pillarD = 1 * scale;
+                // Full bounding rect (outline)
+                ctx.fillStyle = fillColor;
+                ctx.fillRect(px, pz, pw, pd);
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW;
+                ctx.strokeRect(px, pz, pw, pd);
+                // Cut-out the middle arch area (draw background color over it)
+                const cutX = px;
+                const cutZ = pz + pillarD;
+                const cutW = pw;
+                const cutH = pd - 2 * pillarD;
+                if (cutH > 0) {
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = '#fafafa';
+                    ctx.fillRect(cutX, cutZ, cutW, cutH);
+                    // Arch curve
+                    ctx.globalAlpha = highlight ? 0.7 : 0.3;
+                    ctx.strokeStyle = strokeColor; ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.arc(px + pw / 2, cutZ, Math.min(pw / 2, cutH) * 0.8, Math.PI, 0);
+                    ctx.stroke();
+                }
+                // Stud dots on pillar rows
+                ctx.globalAlpha = highlight ? dotAlpha : 0.25;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                for (let xi = 0; xi < b.w; xi++) {
+                    // Front pillar stud
+                    const dotR = Math.max(1.2, scale * 0.22);
+                    ctx.beginPath(); ctx.arc(px + (xi + 0.5) * scale, pz + 0.5 * scale, dotR, 0, Math.PI * 2); ctx.fill();
+                    // Back pillar stud
+                    ctx.beginPath(); ctx.arc(px + (xi + 0.5) * scale, pz + (b.d - 0.5) * scale, dotR, 0, Math.PI * 2); ctx.fill();
+                }
+            } else if (b.type === 'decor') {
+                // Small circle + cross mark
+                const cx = px + pw / 2, cz = pz + pd / 2;
+                const r = Math.max(pw, pd) / 2;
+                ctx.fillStyle = fillColor;
+                ctx.beginPath(); ctx.arc(cx, cz, r * 0.85, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW; ctx.stroke();
+                // Cross mark
+                ctx.globalAlpha = highlight ? 0.6 : 0.2;
+                ctx.strokeStyle = darkenColor(b.color, 0.3); ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(cx - r * 0.4, cz); ctx.lineTo(cx + r * 0.4, cz); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(cx, cz - r * 0.4); ctx.lineTo(cx, cz + r * 0.4); ctx.stroke();
+                // Center stud dot
+                ctx.globalAlpha = highlight ? dotAlpha : 0.3;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                ctx.beginPath(); ctx.arc(cx, cz, Math.max(1.2, scale * 0.15), 0, Math.PI * 2); ctx.fill();
+            } else if (b.type === 'inv_slope') {
+                // Rectangle with reverse diagonal marker (bottom-front notch)
+                ctx.fillStyle = fillColor;
+                ctx.fillRect(px, pz, pw, pd);
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW;
+                ctx.strokeRect(px, pz, pw, pd);
+                // Reverse slope marker (notch at front)
+                ctx.globalAlpha = highlight ? 0.7 : 0.25;
+                ctx.strokeStyle = darkenColor(b.color, 0.3); ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(px, pz + pd); ctx.lineTo(px + pw, pz); ctx.stroke();
+                // Full stud dots
+                ctx.globalAlpha = highlight ? dotAlpha : 0.25;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                for (let xi = 0; xi < b.w; xi++) {
+                    for (let zi = 0; zi < b.d; zi++) {
+                        const dotR = Math.max(1.2, scale * 0.22);
+                        ctx.beginPath();
+                        ctx.arc(px + (xi + 0.5) * scale, pz + (zi + 0.5) * scale, dotR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            } else if (b.type === 'curve') {
+                // Rounded rectangle for curved plate
+                const cx = px + pw / 2, cz = pz + pd / 2;
+                const r = Math.min(pw, pd) * 0.3;
+                ctx.fillStyle = fillColor;
+                ctx.beginPath();
+                ctx.roundRect(px, pz, pw, pd, r);
+                ctx.fill();
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW; ctx.stroke();
+                // Center stud dot
+                ctx.globalAlpha = highlight ? dotAlpha : 0.3;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                ctx.beginPath(); ctx.arc(cx, cz, Math.max(1.5, scale * 0.2), 0, Math.PI * 2); ctx.fill();
+            } else if (b.type === 'brick_side_stud') {
+                // Standard brick rectangle + side stud marker on right edge
+                ctx.fillStyle = fillColor;
+                ctx.fillRect(px, pz, pw, pd);
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW;
+                ctx.strokeRect(px, pz, pw, pd);
+                // Side stud marker (small bump on right-center edge)
+                ctx.globalAlpha = highlight ? 0.6 : 0.25;
+                ctx.fillStyle = darkenColor(b.color, 0.15);
+                const sr = Math.max(1.5, scale * 0.2);
+                ctx.beginPath(); ctx.arc(px + pw, pz + pd / 2, sr, 0, Math.PI * 2); ctx.fill();
+                // Full stud dots
+                ctx.globalAlpha = highlight ? dotAlpha : 0.25;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                for (let xi = 0; xi < b.w; xi++) {
+                    for (let zi = 0; zi < b.d; zi++) {
+                        const dotR = Math.max(1.2, scale * 0.22);
+                        ctx.beginPath();
+                        ctx.arc(px + (xi + 0.5) * scale, pz + (zi + 0.5) * scale, dotR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            } else if (b.type === 'curved_slope') {
+                // Curved slope: rectangle + arc marker on top
+                ctx.fillStyle = fillColor;
+                ctx.fillRect(px, pz, pw, pd);
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW;
+                ctx.strokeRect(px, pz, pw, pd);
+                // Curved top marker (arc from back-top to front-bottom)
+                ctx.globalAlpha = highlight ? 0.7 : 0.25;
+                ctx.strokeStyle = darkenColor(b.color, 0.3); ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(px, pz);
+                ctx.quadraticCurveTo(px + pw * 0.3, pz + pd, px + pw, pz + pd);
+                ctx.stroke();
+                // Full stud dots
+                ctx.globalAlpha = highlight ? dotAlpha : 0.25;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                for (let xi = 0; xi < b.w; xi++) {
+                    for (let zi = 0; zi < b.d; zi++) {
+                        const dotR = Math.max(1.2, scale * 0.22);
+                        ctx.beginPath();
+                        ctx.arc(px + (xi + 0.5) * scale, pz + (zi + 0.5) * scale, dotR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            } else if (b.type === 'technic_plate') {
+                // Technic plate: rectangle + hole markers (small circles) along center
+                ctx.fillStyle = fillColor;
+                ctx.fillRect(px, pz, pw, pd);
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW;
+                ctx.strokeRect(px, pz, pw, pd);
+                // Hole markers: small open circles along center vertical line
+                ctx.globalAlpha = highlight ? 0.6 : 0.2;
+                for (let zi = 0; zi < b.d - 1; zi++) {
+                    const hx = px + pw / 2;
+                    const hz = pz + (zi + 1) * scale;
+                    const hr = Math.max(1.2, scale * 0.1);
+                    ctx.beginPath(); ctx.arc(hx, hz, hr, 0, Math.PI * 2); ctx.stroke();
+                }
+                // Full stud dots
+                ctx.globalAlpha = highlight ? dotAlpha : 0.25;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                for (let xi = 0; xi < b.w; xi++) {
+                    for (let zi = 0; zi < b.d; zi++) {
+                        const dotR = Math.max(1.2, scale * 0.22);
+                        ctx.beginPath();
+                        ctx.arc(px + (xi + 0.5) * scale, pz + (zi + 0.5) * scale, dotR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            } else if (b.type === 'corner') {
+                // L-shape: arm1 along Z (left column x=0), arm2 along X (bottom row z=0)
+                ctx.fillStyle = fillColor;
+                // Arm1: left column (full depth)
+                ctx.fillRect(px, pz, 1 * scale, pd);
+                // Arm2: bottom row (full width)
+                ctx.fillRect(px, pz, pw, 1 * scale);
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW;
+                ctx.strokeRect(px, pz, 1 * scale, pd);
+                ctx.strokeRect(px, pz, pw, 1 * scale);
+                // Stud dots matching getStudGridOffsets: arm1 all z, arm2 x from 1 (skip corner)
+                ctx.globalAlpha = highlight ? dotAlpha : 0.25;
+                ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                const dotR = Math.max(1.2, scale * 0.22);
+                // Arm1 studs (x=0.5, all z)
+                for (let zi = 0; zi < b.d; zi++) {
+                    ctx.beginPath(); ctx.arc(px + 0.5 * scale, pz + (zi + 0.5) * scale, dotR, 0, Math.PI * 2); ctx.fill();
+                }
+                // Arm2 studs (all x, z=0.5) — skip zi=0 overlap with arm1
+                for (let xi = 1; xi < b.w; xi++) {
+                    ctx.beginPath(); ctx.arc(px + (xi + 0.5) * scale, pz + 0.5 * scale, dotR, 0, Math.PI * 2); ctx.fill();
+                }
+            } else if (b.type === 'baseplate') {
+                // Large thin rectangle with stud grid
+                ctx.fillStyle = fillColor;
+                ctx.fillRect(px, pz, pw, pd);
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW;
+                ctx.strokeRect(px, pz, pw, pd);
+                // Stud dots (only if scale is large enough)
+                if (scale >= 4) {
+                    ctx.globalAlpha = highlight ? dotAlpha * 0.7 : 0.15;
+                    ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                    for (let xi = 0; xi < b.w; xi++) {
+                        for (let zi = 0; zi < b.d; zi++) {
+                            const dotR = Math.max(0.8, scale * 0.12);
+                            ctx.beginPath();
+                            ctx.arc(px + (xi + 0.5) * scale, pz + (zi + 0.5) * scale, dotR, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                }
+            } else {
+                // brick, plate, tile — standard rectangle
+                ctx.fillStyle = fillColor;
+                ctx.fillRect(px, pz, pw, pd);
+                ctx.strokeStyle = strokeColor; ctx.lineWidth = lineW;
+                ctx.strokeRect(px, pz, pw, pd);
+                // Slope diagonal marker (slope descends along depth/Z)
+                if (b.type === 'slope') {
+                    ctx.globalAlpha = highlight ? 0.7 : 0.25;
+                    ctx.strokeStyle = darkenColor(b.color, 0.3); ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(px, pz); ctx.lineTo(px + pw, pz + pd); ctx.stroke();
+                }
+                // Stud dots
+                if (b.type !== 'tile') {
+                    ctx.globalAlpha = highlight ? dotAlpha : 0.25;
+                    ctx.fillStyle = darkenColor(b.color, highlight ? 0.2 : 0.05);
+                    const studsW = b.type === 'slope' ? b.w : b.w;
+                    const studsD = b.type === 'slope' ? 1 : b.d;
+                    const studsDOffset = b.type === 'slope' ? 0 : 0;
+                    for (let xi = 0; xi < studsW; xi++) {
+                        for (let zi = 0; zi < studsD; zi++) {
+                            const dotR = Math.max(1.2, scale * 0.22);
+                            ctx.beginPath();
+                            ctx.arc(px + (xi + 0.5) * scale, pz + (zi + 0.5) * scale, dotR, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                }
+            }
+
+            ctx.globalAlpha = 1;
+
+            // Size label (only for highlighted brick and large enough cells)
+            if (highlight && scale >= 12) {
+                ctx.fillStyle = '#111';
+                ctx.font = 'bold ' + Math.max(7, Math.min(10, scale * 0.6)) + 'px sans-serif';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(b.w + '\u00d7' + b.d, px + pw / 2, pz + pd / 2);
+            }
+        }
+
+        /**
+         * Render one layer-step onto the canvas.
+         * @param {Array}  steps    result of buildLayerSteps()
+         * @param {number} stepIdx  which step to show (0-based)
+         */
+        function renderStepCanvas(steps, stepIdx) {
+            const canvas = document.getElementById('step-canvas');
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width, H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+
+            if (!steps.length || stepIdx < 0 || stepIdx >= steps.length) return;
+
+            // All bricks in layers 0..stepIdx
+            const allSoFar = steps.slice(0, stepIdx + 1).flatMap(s => s.bricks);
+            const activeLayer = steps[stepIdx];
+
+            // Bounding box over everything placed so far
+            let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+            for (const b of allSoFar) {
+                minX = Math.min(minX, b.cellX);
+                maxX = Math.max(maxX, b.cellX + b.w);
+                minZ = Math.min(minZ, b.cellZ);
+                maxZ = Math.max(maxZ, b.cellZ + b.d);
+            }
+            const bw = maxX - minX || 1, bd = maxZ - minZ || 1;
+            const margin = 18;
+            const scale = Math.min((W - 2 * margin) / bw, (H - 2 * margin) / bd);
+            const offX = (W - bw * scale) / 2 - minX * scale;
+            const offZ = (H - bd * scale) / 2 - minZ * scale;
+
+            // Draw background grid
+            ctx.strokeStyle = '#ebebeb'; ctx.lineWidth = 0.5;
+            for (let x = Math.floor(minX); x <= Math.ceil(maxX); x++) {
+                const px = x * scale + offX;
+                ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+            }
+            for (let z = Math.floor(minZ); z <= Math.ceil(maxZ); z++) {
+                const pz = z * scale + offZ;
+                ctx.beginPath(); ctx.moveTo(0, pz); ctx.lineTo(W, pz); ctx.stroke();
+            }
+
+            // Ghost: all bricks from layers BEFORE current
+            const ghostBricks = steps.slice(0, stepIdx).flatMap(s => s.bricks);
+            for (const b of ghostBricks) drawBrickOnCanvas(ctx, b, scale, offX, offZ, false);
+
+            // Highlight: all bricks in current layer
+            for (const b of activeLayer.bricks) drawBrickOnCanvas(ctx, b, scale, offX, offZ, true);
+
+            // Layer badge: "Layer N  Y=x.x" in top-left
+            const yLabel = 'Layer ' + (stepIdx + 1) + (activeLayer.posY > 0.01 ? '  Y=' + activeLayer.posY.toFixed(1) : '  (ground)');
+            ctx.fillStyle = 'rgba(0,85,191,0.88)';
+            ctx.font = 'bold 8px sans-serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+            const tw = ctx.measureText(yLabel).width;
+            ctx.fillRect(4, 4, tw + 10, 15);
+            ctx.fillStyle = '#fff';
+            ctx.fillText(yLabel, 9, 6);
+        }
+
+        function updateLayerUI() {
+            // Alias kept for compatibility with calls from updateCount()
+            updateStepUI();
+        }
+
+        function updateStepUI() {
+            const label  = document.getElementById('step-label');
+            const slider = document.getElementById('step-slider');
+            const canvas = document.getElementById('step-canvas');
+            const info   = document.getElementById('step-info');
+
+            const steps = buildLayerSteps();
+            const total = steps.length;
+
+            if (total === 0) {
+                label.textContent = 'No steps yet';
+                slider.max = 0; slider.value = 0;
+                canvas.style.display = 'none';
+                info.innerHTML = '';
+                return;
+            }
+
+            if (currentStepIdx >= total) currentStepIdx = total - 1;
+            if (currentStepIdx < 0) currentStepIdx = 0;
+
+            const step = steps[currentStepIdx];
+            label.textContent = 'Layer ' + (currentStepIdx + 1) + ' / ' + total;
+            slider.max = total - 1;
+            slider.value = currentStepIdx;
+            canvas.style.display = 'block';
+            renderStepCanvas(steps, currentStepIdx);
+
+            // Step info: list all brick types in this layer
+            const typeNames = { brick:'Brick', plate:'Plate', tile:'Tile', slope:'Slope', round:'Round',
+                                wedge:'Wedge', arch:'Arch', decor:'Decor',
+                                inv_slope:'Inv.Slope', curve:'Curve', corner:'Corner', baseplate:'Baseplate',
+                                brick_side_stud:'Side Stud', curved_slope:'Curved Slp', technic_plate:'Tech.Plate' };
+            // Summarize: count by (type, color)
+            const summary = {};
+            for (const b of step.bricks) {
+                const k = b.color + '|' + b.type + '|' + b.w + 'x' + b.d;
+                if (!summary[k]) summary[k] = { b, count: 0 };
+                summary[k].count++;
+            }
+            const chips = Object.values(summary).map(({ b, count }) => {
+                const tn = typeNames[b.type] || b.type;
+                return '<span style="display:inline-flex;align-items:center;gap:3px;background:#f0f0f0;border-radius:4px;padding:1px 5px;font-size:0.6rem;">' +
+                    '<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:' + b.color + ';border:1px solid rgba(0,0,0,0.15);flex-shrink:0;"></span>' +
+                    (count > 1 ? '<strong>' + count + '×</strong> ' : '') +
+                    b.w + '\u00d7' + b.d + ' ' + tn +
+                    '</span>';
+            }).join(' ');
+            info.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:2px;">' + chips + '</div>';
+        }
+
+        document.getElementById('step-prev').addEventListener('click', function() {
+            const steps = buildLayerSteps();
+            if (currentStepIdx > 0) { currentStepIdx--; updateStepUI(); }
+        });
+        document.getElementById('step-next').addEventListener('click', function() {
+            const steps = buildLayerSteps();
+            if (currentStepIdx < steps.length - 1) { currentStepIdx++; updateStepUI(); }
+        });
+        document.getElementById('step-slider').addEventListener('input', function() {
+            currentStepIdx = parseInt(this.value); updateStepUI();
+        });
+
+        /* ══ Statistics Panel ══ */
+        let _statsExpanded = false;
+        document.querySelector('.stats-toggle').addEventListener('click', function() {
+            _statsExpanded = !_statsExpanded;
+            document.getElementById('stats-detail').style.display = _statsExpanded ? 'block' : 'none';
+            document.getElementById('stats-chevron').style.transform = _statsExpanded ? 'rotate(180deg)' : '';
+        });
+
+        function computeStats() {
+            if (placedBricks.length === 0) return null;
+            let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity, maxHeight = 0;
+            let totalStuds = 0;
+            for (const b of placedBricks) {
+                minX = Math.min(minX, b.cellX);
+                maxX = Math.max(maxX, b.cellX + b.w);
+                minZ = Math.min(minZ, b.cellZ);
+                maxZ = Math.max(maxZ, b.cellZ + b.d);
+                maxHeight = Math.max(maxHeight, b.posY + brickHeight(b.type));
+                // stud count for parts estimate
+                if (b.type === 'tile' || b.type === 'baseplate') totalStuds += 0; // no functional studs for stacking
+                else if (b.type === 'round' || b.type === 'curve') totalStuds += 1;
+                else if (b.type === 'slope') totalStuds += b.w; // studs only on back row
+                else if (b.type === 'inv_slope' || b.type === 'curved_slope') totalStuds += b.w * b.d; // full grid
+                else if (b.type === 'arch') totalStuds += b.w * 2; // front + back pillar rows
+                else if (b.type === 'decor') totalStuds += 1;
+                else if (b.type === 'corner') totalStuds += b.w + b.d - 1; // L-shape studs
+                else if (b.type === 'wedge') { // studs only on flat-top portion
+                    let count = 0;
+                    for (let xi = 0; xi < b.w; xi++) { if (xi + 0.5 - b.w / 2 >= -b.w / 2 + 1 - 0.01) count += b.d; }
+                    totalStuds += count;
+                }
+                else totalStuds += b.w * b.d;
+            }
+            return {
+                area: (maxX - minX) * (maxZ - minZ),
+                footprint: (maxX - minX) + '\u00d7' + (maxZ - minZ),
+                height: maxHeight,
+                heightPlates: Math.round(maxHeight / PLATE_H),
+                total: placedBricks.length,
+                partsEstimate: placedBricks.length + totalStuds,
+                minX, maxX, minZ, maxZ
+            };
+        }
+
+        function renderStatsPanel() {
+            const summary = document.getElementById('stats-summary');
+            const detail = document.getElementById('stats-detail');
+            const stats = computeStats();
+            if (!stats) {
+                summary.textContent = 'No bricks yet \u2014 start building!';
+                detail.innerHTML = '';
+                return;
+            }
+            summary.textContent = stats.total + ' bricks \u00b7 ' + stats.footprint + ' studs \u00b7 H:' + stats.height.toFixed(1);
+            detail.innerHTML =
+                '<div class="stat-row"><span class="stat-label">Footprint</span><span class="stat-value">' + stats.footprint + ' (' + stats.area + ' studs\u00b2)</span></div>' +
+                '<div class="stat-row"><span class="stat-label">Height</span><span class="stat-value">' + stats.height.toFixed(1) + ' (' + stats.heightPlates + ' plates)</span></div>' +
+                '<div class="stat-row"><span class="stat-label">Total Bricks</span><span class="stat-value">' + stats.total + '</span></div>' +
+                '<div class="stat-row"><span class="stat-label">Parts Estimate</span><span class="stat-value">~' + stats.partsEstimate + '</span></div>';
+        }
+
+        function flash(msg, dur = 1300) {
+            const el = document.getElementById('placement-hint');
+            el.textContent = msg; el.classList.add('visible');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove('visible'), dur);
+        }
+
+        /* ══ Screenshot ══ */
+        function takeScreenshot() {
+            const origBG = scene.background.clone();
+            const origGrid = gridHelper.visible;
+            scene.background = new THREE.Color(0xffffff);
+            gridHelper.visible = false;
+            renderer.render(scene, camera);
+            const dataURL = renderer.domElement.toDataURL('image/png');
+            scene.background = origBG;
+            gridHelper.visible = origGrid;
+            renderer.render(scene, camera);
+            const a = document.createElement('a');
+            a.href = dataURL;
+            a.download = 'lego-build-' + Date.now() + '.png';
+            a.click();
+            URL.revokeObjectURL(dataURL);
+            flash('\u2705 Screenshot saved!');
+        }
+
+        document.getElementById('btn-screenshot').addEventListener('click', function() {
+            const btn = this;
+            const origText = btn.innerHTML;
+            btn.innerHTML = '&#x23f3; Saving...';
+            btn.disabled = true;
+            setTimeout(function() {
+                takeScreenshot();
+                btn.innerHTML = '&#x2705; Saved!';
+                setTimeout(function() { btn.innerHTML = origText; btn.disabled = false; }, 1200);
+            }, 50);
+        });
+
+        /* ══ Support hint ══ */
+        function showSupportHint(ratio) {
+            const el = document.getElementById('support-hint');
+            el.className = 'visible';
+            if (ratio >= 0.95) { el.className = 'visible good'; el.textContent = '✅ Fully supported'; }
+            else if (ratio >= 0.3) { el.className = 'visible warn'; el.textContent = '⚡ Partial support (' + (ratio*100).toFixed(0) + '%)'; }
+            else if (ratio > 0) { el.className = 'visible bad'; el.textContent = '⚠ Weak support (' + (ratio*100).toFixed(0) + '%)'; }
+            else { el.className = 'visible bad'; el.textContent = '⚠ No stud support — blocked'; }
+            clearTimeout(el._ht);
+            el._ht = setTimeout(() => el.classList.remove('visible'), 1800);
+        }
+
+        /* ══ Selection & Editing ══ */
+        function selectBrick(entry) {
+            clearSelection();
+            selectedEntry = entry;
+            const h = brickHeight(entry.type);
+            hlLine.scale.set(entry.w * 0.97, h * 0.97, entry.d * 0.97);
+            hlLine.position.copy(entry.mesh.position);
+            hlLine.position.y -= h / 2;
+            hlLine.visible = true;
+            const info = document.getElementById('sel-info');
+            info.textContent = 'Sel: ' + entry.w + '\u00d7' + entry.d + ' ' + typeLabel(entry.type);
+            info.classList.add('show');
+        }
+
+        function clearSelection() {
+            selectedEntry = null;
+            hlLine.visible = false;
+            document.getElementById('sel-info').classList.remove('show');
+        }
+
+        function moveEntry(entry, cellX, cellZ) {
+            if (hasBrickAbove(entry)) { flash('⚠ Bricks stacked above'); return false; }
+            const targetY = getBaseY(cellX, cellZ, entry.w, entry.d, entry);
+            if (has3DOverlap(cellX, cellZ, targetY, entry.w, entry.d, entry.type, entry)) { flash('⚠ Blocked'); return false; }
+            const sup = checkSupport(cellX, cellZ, entry.w, entry.d, targetY);
+            if (sup.matched < 1 && targetY > 0.01) { flash('⚠ No stud support'); return false; }
+            entry.cellX = cellX; entry.cellZ = cellZ; entry.posY = targetY;
+            entry.mesh.position.set(cellX + entry.w / 2, targetY, cellZ + entry.d / 2);
+            const h = brickHeight(entry.type);
+            hlLine.position.set(cellX + entry.w / 2, targetY, cellZ + entry.d / 2);
+            refreshAfterMutation();
+            return true;
+        }
+
+        function moveSelected(dx, dz) { if (selectedEntry) moveEntry(selectedEntry, selectedEntry.cellX + dx, selectedEntry.cellZ + dz); }
+
+        function rotateSelected() {
+            if (!selectedEntry) return;
+            const e = selectedEntry;
+            if (e.type === 'round' || e.type === 'curve' || e.type === 'curved_slope') { flash('⚠ Symmetric shape — no rotation needed'); return; }
+            if (e.type === 'baseplate') { flash('⚠ Baseplate cannot be rotated'); return; }
+            if (e.w === e.d && e.type !== 'slope' && e.type !== 'inv_slope' && e.type !== 'corner') { flash('⚠ Square — no-op'); return; }
+            if (hasBrickAbove(e)) { flash('⚠ Bricks stacked above'); return; }
+            const nw = e.d, nd = e.w;
+            const targetY = getBaseY(e.cellX, e.cellZ, nw, nd, e);
+            if (has3DOverlap(e.cellX, e.cellZ, targetY, nw, nd, e.type, e)) { flash('⚠ Rotation blocked'); return; }
+            const newMesh = buildBrickMesh(nw, nd, e.color, e.type);
+            newMesh.position.set(e.cellX + nw / 2, targetY, e.cellZ + nd / 2);
+            scene.remove(e.mesh); disposeMesh(e.mesh);
+            scene.add(newMesh);
+            e.mesh = newMesh; e.w = nw; e.d = nd; e.posY = targetY;
+            const h = brickHeight(e.type);
+            hlLine.scale.set(nw * 0.97, h * 0.97, nd * 0.97);
+            hlLine.position.set(e.cellX + nw / 2, targetY, e.cellZ + nd / 2);
+            refreshAfterMutation();
+        }
+
+        function deleteSelected() { if (selectedEntry) removeBrick(selectedEntry); }
+
+        /* ══ Ghost & Projection with support hint ══ */
+        function updateGhost(pt) {
+            ghostGroup.clear();
+            projPlane.visible = false;
+            if (mode !== 'place' || !pt) return;
+            const { cellX, cellZ, cx, cz } = snapToGrid(pt);
+            const baseY = getBaseY(cellX, cellZ, currentW, currentD);
+            const sup = checkSupport(cellX, cellZ, currentW, currentD, baseY);
+            let ghostOp = 0.42;
+            if (sup.matched < 1 && baseY > 0.01) ghostOp = 0.18;
+            else if (sup.ratio < 0.5) ghostOp = 0.28;
+            const g = buildBrickMesh(currentW, currentD, currentColor, currentType, ghostOp);
+            g.position.set(cx, baseY, cz);
+            ghostGroup.add(g);
+            projPlane.geometry.dispose();
+            projPlane.geometry = new THREE.PlaneGeometry(currentW * 0.96, currentD * 0.96);
+            if (sup.ratio >= 0.95) projPlane.material.color.set(0x00a850);
+            else if (sup.ratio >= 0.3) projPlane.material.color.set(0xdca93a);
+            else if (sup.ratio > 0) projPlane.material.color.set(0xff6600);
+            else projPlane.material.color.set(0xe22211);
+            projPlane.position.set(cx, 0.008, cz);
+            projPlane.visible = true;
+            showSupportHint(sup.ratio);
+            const el = document.getElementById('placement-hint');
+            el.textContent = '(' + cellX + ', ' + cellZ + ')  Y:' + baseY.toFixed(1) + '  ' + typeLabel(currentType) + '  ' + sup.matched + '/' + sup.total + ' studs';
+            el.classList.add('visible');
+        }
+
+        function hidePreview() {
+            ghostGroup.clear();
+            projPlane.visible = false;
+            document.getElementById('placement-hint').classList.remove('visible');
+            const sh = document.getElementById('support-hint');
+            if (sh._ht) clearTimeout(sh._ht);
+            sh.classList.remove('visible');
+        }
+
+        /* ═══════════════════════════════════════════
+           Pointer handling
+        ═══════════════════════════════════════════ */
+        function roundSnapCandidates(studX, studZ, w, d, naiveCX, naiveCZ) {
+            const candidates = [];
+            for (let xi = 0; xi < w; xi++) {
+                for (let zi = 0; zi < d; zi++) {
+                    const cx = studX - xi - 0.5;
+                    const cz = studZ - zi - 0.5;
+                    const dist = Math.abs(cx - naiveCX) + Math.abs(cz - naiveCZ);
+                    candidates.push({ cellX: cx, cellZ: cz, dist });
+                }
+            }
+            candidates.sort((a, b) => a.dist - b.dist);
+            return candidates;
+        }
+
+        function snapToGrid(worldPt, w = currentW, d = currentD) {
+            let cellX = Math.floor(worldPt.x);
+            let cellZ = Math.floor(worldPt.z);
+            const baseY = getBaseY(cellX, cellZ, w, d);
+            if (baseY > 0.005) {
+                for (const b of placedBricks) {
+                    if (Math.abs(brickTopY(b) - baseY) > 0.005) continue;
+                    if (cellX + w <= b.cellX || b.cellX + b.w <= cellX) continue;
+                    if (cellZ + d <= b.cellZ || b.cellZ + b.d <= cellZ) continue;
+                    if (b.type === 'round') {
+                        const studX = b.cellX + b.w / 2;
+                        const studZ = b.cellZ + b.d / 2;
+                        const candidates = roundSnapCandidates(studX, studZ, w, d, cellX, cellZ);
+                        if (candidates.length > 0) { cellX = candidates[0].cellX; cellZ = candidates[0].cellZ; }
+                        break;
+                    }
+                    if (!Number.isInteger(b.cellX) || !Number.isInteger(b.cellZ)) {
+                        const studs = getStudWorldPositions(b);
+                        if (studs.length > 0) {
+                            let bestCX = cellX, bestCZ = cellZ, bestDist = Infinity;
+                            for (const s of studs) {
+                                const candidates = roundSnapCandidates(s.x, s.z, w, d, cellX, cellZ);
+                                if (candidates.length > 0 && candidates[0].dist < bestDist) {
+                                    bestDist = candidates[0].dist;
+                                    bestCX = candidates[0].cellX;
+                                    bestCZ = candidates[0].cellZ;
+                                }
+                            }
+                            cellX = bestCX; cellZ = bestCZ;
+                            break;
+                        }
+                    }
+                }
+            }
+            return { cellX, cellZ, cx: cellX + w / 2, cz: cellZ + d / 2 };
+        }
+
+        const raycaster = new THREE.Raycaster();
+
+        function hitScene(ndc) {
+            raycaster.setFromCamera(ndc, camera);
+            const targets = [groundPlane];
+            for (const b of placedBricks) {
+                for (const c of b.mesh.children) {
+                    if (c.isMesh && c.geometry.type !== 'CylinderGeometry') {
+                        targets.push(c);
+                    }
+                }
+            }
+            ghostGroup.traverse(c => { if (c.isMesh) targets.push(c); });
+            const hits = raycaster.intersectObjects(targets);
+            return hits.length ? hits[0].point : null;
+        }
+
+        function hitBrickEntry(ndc) {
+            raycaster.setFromCamera(ndc, camera);
+            const meshToEntry = new Map();
+            const meshes = [];
+            for (const b of placedBricks) {
+                for (const c of b.mesh.children) {
+                    if (c.isMesh && c.geometry.type !== 'CylinderGeometry') {
+                        meshes.push(c);
+                        meshToEntry.set(c, b);
+                    }
+                }
+            }
+            const hits = raycaster.intersectObjects(meshes);
+            if (!hits.length) return null;
+            return meshToEntry.get(hits[0].object) || null;
+        }
+
+        let pointerStart = null;
+        let isDragging   = false;
+        const DRAG_THRESH = 4;
+
+        let selDragEntry   = null;
+        let selDragStartX = 0;
+        let selDragStartZ = 0;
+        let selDragOrigCX  = 0;
+        let selDragOrigCZ  = 0;
+        let selDragOrigY   = 0;
+
+        function ndcOf(e) {
+            const r = canvasEl.getBoundingClientRect();
+            return new THREE.Vector2(
+                ((e.clientX - r.left) / r.width)  * 2 - 1,
+                -((e.clientY - r.top) / r.height) * 2 + 1
+            );
+        }
+
+        canvasEl.addEventListener('pointerdown', e => {
+            pointerStart = { x: e.clientX, y: e.clientY };
+            isDragging = false;
+            if (mode === 'select' && selectedEntry) {
+                const hit = hitBrickEntry(ndcOf(e));
+                if (hit === selectedEntry) {
+                    selDragEntry   = selectedEntry;
+                    selDragOrigCX  = selDragEntry.cellX;
+                    selDragOrigCZ  = selDragEntry.cellZ;
+                    selDragOrigY   = selDragEntry.posY;
+                    selDragStartX = e.clientX;
+                    selDragStartZ = e.clientY;
+                    controls.enabled = false;
+                }
+            }
+        });
+
+        canvasEl.addEventListener('pointermove', e => {
+            if (pointerStart) {
+                const dx = e.clientX - pointerStart.x;
+                const dy = e.clientY - pointerStart.y;
+                if (Math.hypot(dx, dy) > DRAG_THRESH) isDragging = true;
+            }
+            if (selDragEntry && isDragging) {
+                const ndc = ndcOf(e);
+                const pt = hitScene(ndc);
+                if (pt) {
+                    const { cellX, cellZ } = snapToGrid(pt, selDragEntry.w, selDragEntry.d);
+                    if (cellX !== selDragEntry.cellX || cellZ !== selDragEntry.cellZ) moveEntry(selDragEntry, cellX, cellZ);
+                }
+                return;
+            }
+            if (mode === 'place' && !isDragging) updateGhost(hitScene(ndcOf(e)));
+        });
+
+        canvasEl.addEventListener('pointerup', e => {
+            if (selDragEntry) { controls.enabled = true; selDragEntry = null; pointerStart = null; isDragging = false; return; }
+            if (isDragging || !pointerStart) { pointerStart = null; isDragging = false; return; }
+            pointerStart = null; isDragging = false;
+            const ndc = ndcOf(e);
+            if (mode === 'place') {
+                const pt = hitScene(ndc);
+                if (pt) { const { cellX, cellZ } = snapToGrid(pt); placeBrick(cellX, cellZ); }
+            } else if (mode === 'delete') {
+                const brick = hitBrickEntry(ndc);
+                if (brick) { removeBrick(brick); }
+                else {
+                    const pt = hitScene(ndc);
+                    if (pt) {
+                        const cx = Math.floor(pt.x), cz = Math.floor(pt.z);
+                        let best = null, bestY = -1;
+                        for (const b of placedBricks) {
+                            if (cx >= b.cellX && cx < b.cellX + b.w && cz >= b.cellZ && cz < b.cellZ + b.d && b.posY > bestY) { bestY = b.posY; best = b; }
+                        }
+                        if (best) removeBrick(best);
+                    }
+                }
+            } else if (mode === 'select') {
+                const brick = hitBrickEntry(ndc);
+                if (brick) { selectBrick(brick); canvasEl.focus(); }
+                else { clearSelection(); }
+            }
+        });
+
+        canvasEl.addEventListener('pointerleave', () => {
+            hidePreview();
+            if (selDragEntry) { controls.enabled = true; selDragEntry = null; }
+        });
+
+        /* ══ Keyboard shortcuts ══ */
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            const K = e.key.toLowerCase();
+            if (K === 'v') setMode('view');
+            if (K === 'p') { setMode('place'); hidePreview(); }
+            if (K === 'd' && !e.ctrlKey && !e.metaKey) setMode('delete');
+            if (K === 's' && !e.ctrlKey && !e.metaKey) setMode('select');
+            if ((e.ctrlKey || e.metaKey) && K === 'z') { e.preventDefault(); undoLast(); return; }
+            if (K === 'r' && !e.ctrlKey && !e.metaKey) {
+                if (mode === 'select' && selectedEntry) rotateSelected();
+                else { [currentW, currentD] = [currentD, currentW]; }
+                return;
+            }
+            if (mode === 'select' && selectedEntry) {
+                if (K === 'arrowleft')  { e.preventDefault(); moveSelected(-1, 0); }
+                if (K === 'arrowright') { e.preventDefault(); moveSelected(1, 0); }
+                if (K === 'arrowup')    { e.preventDefault(); moveSelected(0, 1); }
+                if (K === 'arrowdown')  { e.preventDefault(); moveSelected(0, -1); }
+                if (K === 'delete' || K === 'backspace') { e.preventDefault(); deleteSelected(); }
+                if (K === 'escape')     { clearSelection(); }
+            }
+        });
+
+        /* ══ Resize ══ */
+        function resize() {
+            const w = viewport.clientWidth, h = viewport.clientHeight;
+            camera.aspect = w / h; camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }
+        new ResizeObserver(resize).observe(viewport);
+        resize();
+
+        const mmBgColor = new THREE.Color(0xf5f5f5);
+        const origClearColor = new THREE.Color(0xd8e8f6);
+
+        (function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+
+            // Pass 1: main view — let Three.js use its own full-canvas viewport
+            renderer.setScissorTest(false);
+            renderer.setClearColor(origClearColor);
+            // Restore full viewport in CSS pixels (Three.js handles DPR internally)
+            const vw = viewport.clientWidth, vh = viewport.clientHeight;
+            renderer.setViewport(0, 0, vw, vh);
+            renderer.render(scene, camera);
+
+            // Pass 2: minimap — use CSS pixel coordinates, Three.js scales by DPR
+            if (minimapOn) {
+                updateOrthoCamera();
+                // Bottom-right corner in CSS pixels (Y is bottom-up in WebGL)
+                const mmX = vw - MM_SIZE - 12;
+                const mmY = 12; // distance from bottom edge (WebGL Y = 0 is bottom)
+                gridHelper.visible = false;
+                renderer.setViewport(mmX, mmY, MM_SIZE, MM_SIZE);
+                renderer.setScissor(mmX, mmY, MM_SIZE, MM_SIZE);
+                renderer.setScissorTest(true);
+                renderer.setClearColor(mmBgColor, 1);
+                renderer.render(scene, orthoCamera);
+                gridHelper.visible = true;
+                // Restore state for next frame
+                renderer.setScissorTest(false);
+                renderer.setClearColor(origClearColor);
+                renderer.setViewport(0, 0, vw, vh);
+            }
+        })();
+
+        setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
+
+        /* ══ UI wiring ══ */
+        function setMode(m) {
+            mode = m;
+            hidePreview();
+            if (m !== 'select') clearSelection();
+            ['view','place','delete','select'].forEach(nm => {
+                document.getElementById('btn-' + nm).className = 'mode-btn' + (nm === m ? ' active-' + nm : '');
+            });
+        }
+
+        const allShapeBtns = '#shape-bricks .brick-btn, #shape-plates .brick-btn, #shape-tiles .brick-btn, #shape-slopes .brick-btn, #shape-rounds .brick-btn, #shape-wedges .brick-btn, #shape-arches .brick-btn, #shape-decors .brick-btn, #shape-side-studs .brick-btn, #shape-technic-plates .brick-btn, #shape-inv-slopes .brick-btn, #shape-curves .brick-btn, #shape-curved-slopes .brick-btn, #shape-corners .brick-btn, #shape-baseplates .brick-btn';
+        document.querySelectorAll(allShapeBtns).forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll(allShapeBtns).forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentW    = parseInt(btn.dataset.w);
+                currentD    = parseInt(btn.dataset.d);
+                currentType = btn.dataset.type;
+                var mbb = document.getElementById('mtb-brick');
+                if (mbb) mbb.textContent = currentW + 'x' + currentD;
+                hidePreview();
+            });
+        });
+
+        // Collapsible brick sections
+        document.querySelectorAll('.brick-sep').forEach(sep => {
+            sep.addEventListener('click', () => {
+                sep.classList.toggle('collapsed');
+                const grid = sep.nextElementSibling;
+                if (grid && grid.classList.contains('brick-grid')) {
+                    grid.style.display = sep.classList.contains('collapsed') ? 'none' : '';
+                }
+            });
+        });
+
+        const colorGrid = document.getElementById('color-grid');
+        LEGO_COLORS.forEach((c, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'color-swatch' + (i === 0 ? ' active' : '');
+            btn.style.background = c.hex;
+            btn.title = c.name;
+            btn.setAttribute('aria-label', c.name);
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                currentColor = c.hex;
+                var mcb = document.getElementById('mtb-color');
+                if (mcb) mcb.style.background = c.hex;
+            });
+            colorGrid.appendChild(btn);
+        });
+
+        document.getElementById('btn-view').addEventListener('click',   () => setMode('view'));
+        document.getElementById('btn-place').addEventListener('click',  () => setMode('place'));
+        document.getElementById('btn-delete').addEventListener('click', () => setMode('delete'));
+        document.getElementById('btn-select').addEventListener('click', () => setMode('select'));
+        document.getElementById('btn-undo').addEventListener('click', undoLast);
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            if (placedBricks.length === 0) return;
+            if (confirm('Clear all bricks and start fresh?')) resetAll();
+        });
+        document.getElementById('btn-del-sel').addEventListener('click', deleteSelected);
+
+        /* Minimap toggle */
+        document.getElementById('minimap-toggle').addEventListener('click', function() {
+            minimapOn = !minimapOn;
+            document.getElementById('minimap-container').style.display = minimapOn ? 'block' : 'none';
+            this.style.opacity = minimapOn ? '1' : '0.5';
+        });
+
+        setMode('place');
+
+        /* ══ Save / Load Build ══ */
+        function getBrickData() {
+            return placedBricks.map(function (b) {
+                return {
+                    cellX: Number(b.cellX), cellZ: Number(b.cellZ), posY: Number(b.posY),
+                    w: Number(b.w), d: Number(b.d), type: String(b.type), color: String(b.color)
+                };
+            });
+        }
+
+        /* Debug: show a visible status on the page itself */
+        function _setLoadStatus(msg) {
+            var el = document.getElementById('brick-count');
+            if (el) { el.textContent = msg; el.style.color = '#E22211'; el.style.fontWeight = 'bold'; }
+            DEBUG && console.log('[Builder|STATUS] ' + msg);
+        }
+
+        function _resetLoadStatus() {
+            var el = document.getElementById('brick-count');
+            if (el) { el.style.color = ''; el.style.fontWeight = ''; }
+            updateCount();
+        }
+
+        function loadBrickData(data) {
+            DEBUG && console.log('[Builder] loadBrickData START, typeof data=' + typeof data);
+            _setLoadStatus('Loading...');
+
+            // Step 1: type check
+            if (!Array.isArray(data)) {
+                DEBUG && console.error('[Builder] loadBrickData: data is not an array, it is ' + typeof data);
+                _setLoadStatus('ERROR: not array');
+                AppState.toast('Build data is corrupted (not an array).');
+                setTimeout(_resetLoadStatus, 3000);
+                return;
+            }
+            if (data.length === 0) {
+                DEBUG && console.warn('[Builder] loadBrickData: empty array');
+                _resetLoadStatus();
+                AppState.toast('No brick data to load.');
+                return;
+            }
+
+            // Step 2: validate first item
+            var first = data[0];
+            DEBUG && console.log('[Builder] loadBrickData: first item keys=' + Object.keys(first).join(','));
+            var required = ['cellX', 'cellZ', 'posY', 'w', 'd', 'type', 'color'];
+            var missing = required.filter(function (k) { return first[k] === undefined || first[k] === null; });
+            if (missing.length > 0) {
+                DEBUG && console.error('[Builder] loadBrickData: missing keys: ' + missing.join(','));
+                _setLoadStatus('ERROR: bad format');
+                AppState.toast('Build data is corrupted (missing: ' + missing.join(',') + ').');
+                setTimeout(_resetLoadStatus, 3000);
+                return;
+            }
+
+            // Step 3: ensure numeric types (JSON sometimes loses type info)
+            data = data.map(function (d) {
+                return {
+                    cellX: Number(d.cellX), cellZ: Number(d.cellZ), posY: Number(d.posY),
+                    w: Number(d.w), d: Number(d.d), type: String(d.type), color: String(d.color)
+                };
+            });
+
+            // Step 4: reset and rebuild
+            try {
+                DEBUG && console.log('[Builder] loadBrickData: calling resetAll...');
+                resetAll();
+                DEBUG && console.log('[Builder] loadBrickData: scene children after reset=' + scene.children.length);
+
+                var loaded = 0;
+                for (var i = 0; i < data.length; i++) {
+                    var d = data[i];
+                    DEBUG && console.log('[Builder]   brick[' + i + ']: type=' + d.type + ' size=' + d.w + 'x' + d.d + ' pos=(' + d.cellX + ',' + d.cellZ + ',' + d.posY + ') color=' + d.color);
+
+                    try {
+                        var mesh = buildBrickMesh(d.w, d.d, d.color, d.type);
+                        if (!mesh) {
+                            DEBUG && console.error('[Builder]   brick[' + i + ']: buildBrickMesh returned null/undefined!');
+                            continue;
+                        }
+                        DEBUG && console.log('[Builder]   brick[' + i + ']: mesh created, type=' + (mesh.isGroup ? 'Group' : mesh.type) + ', children=' + mesh.children.length);
+
+                        var px = d.cellX + d.w / 2;
+                        var py = d.posY;
+                        var pz = d.cellZ + d.d / 2;
+                        DEBUG && console.log('[Builder]   brick[' + i + ']: setting position to (' + px + ', ' + py + ', ' + pz + ')');
+                        mesh.position.set(px, py, pz);
+
+                        scene.add(mesh);
+                        DEBUG && console.log('[Builder]   brick[' + i + ']: added to scene, now scene has ' + scene.children.length + ' children');
+
+                        var entry = { mesh: mesh, cellX: d.cellX, cellZ: d.cellZ, posY: d.posY, w: d.w, d: d.d, type: d.type, color: d.color };
+                        placedBricks.push(entry);
+                        brickHistory.push(entry);
+                        loaded++;
+                    } catch (eBrick) {
+                        DEBUG && console.error('[Builder]   brick[' + i + ']: ERROR creating mesh: ' + eBrick.message, eBrick);
+                    }
+                }
+
+                DEBUG && console.log('[Builder] loadBrickData: loaded=' + loaded + ' of ' + data.length + ' bricks');
+                _setLoadStatus('Bricks: ' + loaded);
+                currentStepIdx = Math.max(0, buildLayerSteps().length - 1);  // reset to last layer after load
+                refreshAfterMutation();
+                updateCount();
+
+                // Step 5: force render
+                DEBUG && console.log('[Builder] loadBrickData: calling renderer.render, camera at (' + camera.position.x + ',' + camera.position.y + ',' + camera.position.z + ')');
+                renderer.render(scene, camera);
+                DEBUG && console.log('[Builder] loadBrickData: render done, placedBricks.length=' + placedBricks.length);
+
+                if (loaded === 0 && data.length > 0) {
+                    AppState.toast('Warning: 0 bricks loaded from ' + data.length + ' data entries.');
+                } else if (loaded > 0) {
+                    AppState.toast('Build loaded! (' + loaded + ' bricks)');
+                }
+            } catch (e) {
+                DEBUG && console.error('[Builder] loadBrickData FATAL: ' + e.message, e);
+                _setLoadStatus('ERROR: ' + e.message);
+                AppState.toast('Failed to load build: ' + e.message);
+                setTimeout(_resetLoadStatus, 3000);
+            }
+
+            // Reset status color after a moment
+            setTimeout(_resetLoadStatus, 2000);
+        }
+
+        // Save dialog
+        var saveDlgOverlay  = document.getElementById('save-dialog-overlay');
+        var saveDlgName     = document.getElementById('save-dialog-name');
+        var saveDlgCancel   = document.getElementById('save-dialog-cancel');
+        var saveDlgConfirm  = document.getElementById('save-dialog-confirm');
+
+        document.getElementById('btn-save-build').addEventListener('click', function () {
+            if (placedBricks.length === 0) { AppState.toast('Nothing to save yet!'); return; }
+            saveDlgName.value = '';
+            saveDlgOverlay.classList.add('open');
+            saveDlgName.focus();
+        });
+
+        saveDlgCancel.addEventListener('click', function () { saveDlgOverlay.classList.remove('open'); });
+        saveDlgOverlay.addEventListener('click', function (e) { if (e.target === saveDlgOverlay) saveDlgOverlay.classList.remove('open'); });
+
+        saveDlgConfirm.addEventListener('click', function () {
+            var name = saveDlgName.value.trim() || 'Untitled Build';
+            var data = getBrickData();
+            DEBUG && console.log('[Builder] Saving build "' + name + '" with', data.length, 'bricks:', data);
+            AppState.saveBuild(name, data);
+            saveDlgOverlay.classList.remove('open');
+            AppState.toast('Build saved! (' + data.length + ' bricks)');
+        });
+
+        saveDlgName.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { saveDlgConfirm.click(); }
+            if (e.key === 'Escape') { saveDlgCancel.click(); }
+        });
+
+        // Load dialog
+        var loadDlgOverlay  = document.getElementById('load-dialog-overlay');
+        var loadDlgCancel   = document.getElementById('load-dialog-cancel');
+        var loadDlgList     = document.getElementById('load-dialog-list');
+        var _pendingLoadId  = null; // for two-click confirmation
+
+        document.getElementById('btn-load-build').addEventListener('click', function () {
+            var builds = AppState.getSavedBuilds();
+            DEBUG && console.log('[Builder] Load button clicked, builds in storage:', builds.length);
+            if (builds.length === 0) {
+                AppState.toast('No saved builds yet.');
+                return;
+            }
+            _pendingLoadId = null;
+            loadDlgList.innerHTML = builds.map(function (b, i) {
+                var date = new Date(b.createdAt);
+                var brickCount = Array.isArray(b.data) ? b.data.length : '?';
+                return '<div class="load-item" data-build-id="' + b.id + '" data-build-name="' + b.name.replace(/"/g, '&quot;') + '">' +
+                    '<div><div class="load-item-name">' + b.name + '</div><div class="load-item-meta">' + brickCount + ' bricks · ' + date.toLocaleDateString() + '</div></div>' +
+                    '<span class="load-item-action">Load</span></div>';
+            }).join('');
+            loadDlgOverlay.classList.add('open');
+
+            // Wire click handlers — two-click: first selects, second confirms
+            loadDlgList.querySelectorAll('div[data-build-id]').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    var buildId = this.dataset.buildId;
+                    var buildName = this.dataset.buildName;
+
+                    if (_pendingLoadId === buildId) {
+                        // Second click: execute load
+                        _pendingLoadId = null;
+                        var builds = AppState.getSavedBuilds();
+                        var found = builds.find(function (b) { return b.id === buildId; });
+                        DEBUG && console.log('[Builder] Load CONFIRMED, buildId=' + buildId + ', found=' + !!found);
+                        if (found) {
+                            loadDlgOverlay.classList.remove('open');
+                            // Small delay so the dialog closes before heavy resetAll
+                            setTimeout(function () { loadBrickData(found.data); }, 50);
+                        }
+                    } else {
+                        // First click: highlight and ask for confirmation
+                        _pendingLoadId = buildId;
+                        // Reset all items
+                        loadDlgList.querySelectorAll('.load-item').forEach(function (d) {
+                            d.classList.remove('selected');
+                        });
+                        loadDlgList.querySelectorAll('.load-item-action').forEach(function (l) {
+                            l.textContent = 'Load';
+                            l.style.color = '';
+                        });
+                        // Highlight this one
+                        this.classList.add('selected');
+                        var label = this.querySelector('.load-item-action');
+                        label.textContent = 'Click again to confirm';
+                        label.style.color = '#E22211';
+                        DEBUG && console.log('[Builder] Load selected: ' + buildName + ' (click again to confirm)');
+                    }
+                });
+            });
+        });
+
+        loadDlgCancel.addEventListener('click', function () {
+            _pendingLoadId = null;
+            loadDlgOverlay.classList.remove('open');
+        });
+        loadDlgOverlay.addEventListener('click', function (e) {
+            if (e.target === loadDlgOverlay) { _pendingLoadId = null; loadDlgOverlay.classList.remove('open'); }
+        });
+
+        // Check for build to load from My Sets
+        // Use setTimeout to avoid confirm() blocking during page load
+        setTimeout(function () {
+            var loadBuild = localStorage.getItem('legoLoadBuild');
+            if (!loadBuild) return;
+            try {
+                var buildData = JSON.parse(loadBuild);
+                localStorage.removeItem('legoLoadBuild');
+                DEBUG && console.log('[Builder] legoLoadBuild detected: ' + buildData.name + ', bricks=' + (buildData.data ? buildData.data.length : 0));
+                if (buildData.data && Array.isArray(buildData.data) && buildData.data.length > 0) {
+                    // Use a small delay so the page has rendered before confirm blocks
+                    setTimeout(function () {
+                        if (confirm('Load saved build "' + buildData.name + '" (' + buildData.data.length + ' bricks)? Current build will be replaced.')) {
+                            DEBUG && console.log('[Builder] legoLoadBuild: user confirmed, loading...');
+                            loadBrickData(buildData.data);
+                        } else {
+                            DEBUG && console.log('[Builder] legoLoadBuild: user cancelled');
+                        }
+                    }, 300);
+                } else {
+                    DEBUG && console.warn('[Builder] legoLoadBuild: data is empty or invalid');
+                    AppState.toast('Saved build has no brick data.');
+                }
+            } catch (e) {
+                DEBUG && console.error('[Builder] legoLoadBuild parse error:', e);
+            }
+        }, 100);
+
+        /* ══ Mobile toolbar logic ══ */
+        (function () {
+            var sidebar = document.getElementById('sidebar');
+            var backdrop = document.getElementById('sidebar-backdrop');
+            var toolsBtn = document.getElementById('mtb-tools');
+
+            function closeSidebar() { sidebar.classList.remove('mobile-open'); backdrop.classList.remove('show'); }
+            function openSidebar()  { sidebar.classList.add('mobile-open'); backdrop.classList.add('show'); }
+
+            if (toolsBtn) {
+                toolsBtn.addEventListener('click', function () {
+                    sidebar.classList.contains('mobile-open') ? closeSidebar() : openSidebar();
+                });
+            }
+            if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+            var mtbMap = { 'mtb-view': 'view', 'mtb-place': 'place', 'mtb-delete': 'delete', 'mtb-select': 'select' };
+            Object.keys(mtbMap).forEach(function (btnId) {
+                var btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.addEventListener('click', function () {
+                        setMode(mtbMap[btnId]);
+                        document.querySelectorAll('.mtb-btn').forEach(function (b) {
+                            b.className = b.className.replace(/mtb-active-\w+/g, '').trim();
+                        });
+                        btn.classList.add('mtb-active-' + mtbMap[btnId]);
+                    });
+                }
+            });
+
+            var mtbUndo = document.getElementById('mtb-undo');
+            if (mtbUndo) mtbUndo.addEventListener('click', undoLast);
+
+            // Mobile color picker
+            var mtbColorBtn = document.getElementById('mtb-color');
+            var mtbColorPopup = document.getElementById('mtb-color-popup');
+            var mtbBrickBtn = document.getElementById('mtb-brick');
+            var mtbBrickPopup = document.getElementById('mtb-brick-popup');
+
+            function closeAllPopups() { mtbColorPopup.classList.add('hidden'); mtbBrickPopup.classList.add('hidden'); }
+
+            // Fill color popup
+            if (mtbColorPopup) {
+                LEGO_COLORS.forEach(function (c, i) {
+                    var s = document.createElement('button');
+                    s.className = 'mtb-color-popup-swatch';
+                    s.style.background = c.hex;
+                    s.title = c.name;
+                    if (i === 0) s.classList.add('active');
+                    s.addEventListener('click', function () {
+                        currentColor = c.hex;
+                        document.querySelectorAll('.color-swatch, .mtb-color-popup-swatch').forEach(function (el) { el.classList.remove('active'); });
+                        s.classList.add('active');
+                        var mainSwatch = document.querySelector('.color-swatch[style*="' + c.hex + '"]');
+                        if (mainSwatch) mainSwatch.classList.add('active');
+                        if (mtbColorBtn) mtbColorBtn.style.background = c.hex;
+                        closeAllPopups();
+                    });
+                    mtbColorPopup.appendChild(s);
+                });
+            }
+
+            // Fill brick popup with common shapes
+            if (mtbBrickPopup) {
+                var commonShapes = [
+                    {w:1,d:1,type:'brick',label:'1x1'},{w:1,d:2,type:'brick',label:'1x2'},{w:1,d:4,type:'brick',label:'1x4'},
+                    {w:2,d:2,type:'brick',label:'2x2'},{w:2,d:4,type:'brick',label:'2x4'},{w:4,d:4,type:'brick',label:'4x4'},
+                    {w:1,d:1,type:'plate',label:'1x1P'},{w:1,d:2,type:'plate',label:'1x2P'},{w:1,d:4,type:'plate',label:'1x4P'},
+                    {w:2,d:4,type:'plate',label:'2x4P'},{w:1,d:2,type:'slope',label:'Slope'},{w:2,d:2,type:'round',label:'Rnd2'},
+                    {w:1,d:1,type:'decor',label:'Deco'},{w:8,d:8,type:'baseplate',label:'8x8B'},{w:16,d:16,type:'baseplate',label:'16B'}
+                ];
+                commonShapes.forEach(function (sh) {
+                    var b = document.createElement('button');
+                    b.className = 'mtb-color-popup-swatch';
+                    b.style.width = 'auto'; b.style.height = 'auto'; b.style.borderRadius = '8px';
+                    b.style.padding = '8px 4px'; b.style.fontSize = '0.7rem'; b.style.fontWeight = '700';
+                    b.style.background = '#fafafa'; b.style.color = '#444';
+                    b.textContent = sh.label;
+                    b.addEventListener('click', function () {
+                        currentW = sh.w; currentD = sh.d; currentType = sh.type;
+                        document.querySelectorAll(allShapeBtns).forEach(function (bb) { bb.classList.remove('active'); });
+                        var mainBtn = document.querySelector('.brick-btn[data-w="' + sh.w + '"][data-d="' + sh.d + '"][data-type="' + sh.type + '"]');
+                        if (mainBtn) mainBtn.classList.add('active');
+                        if (mtbBrickBtn) mtbBrickBtn.textContent = sh.label;
+                        closeAllPopups();
+                        hidePreview();
+                    });
+                    mtbBrickPopup.appendChild(b);
+                });
+            }
+
+            // Update mobile button states
+            if (mtbColorBtn) mtbColorBtn.style.background = currentColor;
+            if (mtbBrickBtn) mtbBrickBtn.textContent = currentW + 'x' + currentD;
+
+            // Toggle popups
+            if (mtbColorBtn) mtbColorBtn.addEventListener('click', function () {
+                mtbBrickPopup.classList.add('hidden');
+                mtbColorPopup.classList.toggle('hidden');
+            });
+            if (mtbBrickBtn) mtbBrickBtn.addEventListener('click', function () {
+                mtbColorPopup.classList.add('hidden');
+                mtbBrickPopup.classList.toggle('hidden');
+            });
+
+            // Close popups when clicking outside
+            document.addEventListener('click', function (e) {
+                if (mtbColorPopup && !mtbColorPopup.contains(e.target) && e.target !== mtbColorBtn) mtbColorPopup.classList.add('hidden');
+                if (mtbBrickPopup && !mtbBrickPopup.contains(e.target) && e.target !== mtbBrickBtn) mtbBrickPopup.classList.add('hidden');
+            });
+
+            var origSetMode = setMode;
+            setMode = function (m) {
+                origSetMode(m);
+                document.querySelectorAll('.mtb-btn').forEach(function (b) {
+                    b.className = b.className.replace(/mtb-active-\w+/g, '').trim();
+                });
+                var mtbBtn = document.getElementById('mtb-' + m);
+                if (mtbBtn) mtbBtn.classList.add('mtb-active-' + m);
+            };
+        })();
+    </script>
+</body>
+</html>

@@ -8,114 +8,209 @@
     <title>LEGO Set Explorer</title>
 </head>
 <body>
-    <header>
-        <a href = "#main" class="skip">Skip to Main Content</a>
-        <nav>
-            <ul>
-                <li><a href="index.html" aria-current="page">Home</a></li>
-                <li><a href="browse.html">Browse Sets</a></li>
-                <li><a href="compare.html">Compare</a></li>
-                <li><a href="tracker.html">Build Tracker</a></li>
-            </ul>
-        </nav>
-        <!-- <h1>Welcome to LEGO Explorer</h1> -->
-    </header>
+    <header></header>
 
     <main id="main">
-        <section class="introduction">
-            <div>
-                <h1>Explore LEGO Sets Before You Build</h1>
-                <p>Don't just look at the box. Evaluate LEGO sets by estimated build time, difficulty level, creativity, and accessibility needs before you buy.</p>
-                <div>
-                    <a href="browse.html" class="btn btn-primary">Start Browsing</a>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-studs-row">
+                <div class="hero-stud-bar"></div><div class="hero-stud-bar"></div>
+                <div class="hero-stud-bar"></div><div class="hero-stud-bar"></div>
+                <div class="hero-stud-bar"></div><div class="hero-stud-bar"></div>
+                <div class="hero-stud-bar"></div><div class="hero-stud-bar"></div>
+            </div>
+            <div class="hero-content">
+                <span class="hero-badge" id="hero-badge">🧱 Loading...</span>
+                <h1>Explore LEGO Sets<br>Before You Build</h1>
+                <p>Filter by difficulty, build time, theme, and accessibility. Compare sets side by side. Track your progress from wishlist to built.</p>
+                <div class="hero-actions">
+                    <a href="browse.html" class="btn-hero-primary">Browse Sets</a>
+                    <a href="my-sets.html" class="btn-hero-secondary">My Collection</a>
+                </div>
+                <div class="hero-stats" id="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" id="stat-total">—</span>
+                        <span class="hero-stat-label">Curated Sets</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" id="stat-themes">—</span>
+                        <span class="hero-stat-label">Themes</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" id="stat-diff">—</span>
+                        <span class="hero-stat-label">Difficulty Levels</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section>
-            <h2>How It Works</h2>
+        <!-- Your Collection (dynamic) -->
+        <section class="index-collection-section" id="collection-section">
+            <div class="section-heading">
+                <div class="section-accent" style="background:#F7D117"></div>
+                <h2>Your Collection</h2>
+            </div>
+            <div class="index-collection-grid" id="collection-grid">
+                <div class="index-collection-card" onclick="location.href='my-sets.html'">
+                    <span class="index-coll-num">—</span>
+                    <span class="index-coll-label">Want to Build</span>
+                </div>
+                <div class="index-collection-card" onclick="location.href='my-sets.html'">
+                    <span class="index-coll-num">—</span>
+                    <span class="index-coll-label">Building</span>
+                </div>
+                <div class="index-collection-card" onclick="location.href='my-sets.html'">
+                    <span class="index-coll-num">—</span>
+                    <span class="index-coll-label">Built</span>
+                </div>
+                <div class="index-collection-card" onclick="location.href='my-sets.html'" style="border:2px dashed #F7D117;background:#fffef5">
+                    <span style="font-size:1.5rem">➕</span>
+                    <span class="index-coll-label">Add Sets</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Sets Strip (JS-rendered) -->
+        <section style="padding: 2rem 1.5rem 0.5rem;">
+            <div class="section-heading">
+                <div class="section-accent"></div>
+                <h2>Popular Sets</h2>
+            </div>
+            <div class="sets-strip-wrapper">
+                <div class="sets-strip" id="popular-strip"></div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section style="padding: 1.5rem;">
+            <div class="section-heading">
+                <div class="section-accent" style="background:#0055BF"></div>
+                <h2>How It Works</h2>
+            </div>
             <div class="features-grid">
-                <article class="feature-item card-surface">
+                <article class="feature-item card-surface" style="padding:1.5rem">
+                    <div class="feature-icon">🔍</div>
                     <h3>Filter & Find</h3>
-                    <p>Browse sets by theme, age range, difficulty level, and estimated build time to match your exact needs.</p>
+                    <p>Browse sets by theme, difficulty level, estimated build time, and accessibility needs.</p>
                 </article>
-                <article class="feature-item card-surface">
+                <article class="feature-item card-surface" style="padding:1.5rem">
+                    <div class="feature-icon">⚖️</div>
                     <h3>Compare Side-by-Side</h3>
                     <p>Select multiple LEGO sets and view their features next to each other to make an informed decision.</p>
                 </article>
-                <article class="feature-item card-surface">
+                <article class="feature-item card-surface" style="padding:1.5rem">
+                    <div class="feature-icon">📋</div>
                     <h3>Track Your Progress</h3>
-                    <p>Keep organized by marking sets as "Want to Build", "To Build", or "Built" in your personal tracker.</p>
+                    <p>Mark sets as Want to Build, To Build, or Built in My Sets.</p>
+                </article>
+                <article class="feature-item card-surface" style="padding:1.5rem">
+                    <div class="feature-icon">🧱</div>
+                    <h3>3D Builder</h3>
+                    <p>Build your own LEGO creations in the interactive 3D builder — no physical bricks required.</p>
                 </article>
             </div>
         </section>
 
-        <section>
-            <h2>Popular LEGO Sets</h2>
-            <div class="set-grid">
-                <article class="set-card card-surface">
-                    <img src="images/75192.jpg" alt="Fully built LEGO Millennium Falcon model">
-                    <div class="set-info">
-                        <h3>Millennium Falcon</h3>
-                        <p class="theme">Theme: Star Wars</p>
-                        <ul class="set-stats">
-                            <li><strong>Difficulty:</strong> Hard</li>
-                            <li><strong>Build Time:</strong> 20+ hours</li>
-                            <li><strong>Accessibility:</strong> Complex mini-builds</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="set-card card-surface">
-                    <img src="images/76444_Prod.png" alt="LEGO Diagon Alley Wizarding Shops featuring detailed magical storefronts">
-                    <div class="set-info">
-                        <h3>Diagon Alley™ Wizarding Shops</h3>
-                        <p class="theme">Theme: Harry Potter</p>
-                        <ul class="set-stats">
-                            <li><strong>Difficulty:</strong> Medium</li>
-                            <li><strong>Build Time:</strong> 8 - 12 hours</li>
-                            <li><strong>Accessibility:</strong> Modular build, easy to split into sessions</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="set-card card-surface">
-                    <img src="images/76417.png" alt="Massive LEGO Gringotts Wizarding Bank with underground vaults and a dragon">
-                    <div class="set-info">
-                        <h3>Gringotts™ Wizarding Bank</h3>
-                        <p class="theme">Theme: Harry Potter</p>
-                        <ul class="set-stats">
-                            <li><strong>Difficulty:</strong> Hard</li>
-                            <li><strong>Build Time:</strong> 15+ hours</li>
-                            <li><strong>Accessibility:</strong> Structurally heavy, complex underground supports</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="set-card card-surface">
-                    <img src="images/31212.png" alt="LEGO Art 3D wall art depicting the Milky Way Galaxy">
-                    <div class="set-info">
-                        <h3>The Milky Way Galaxy</h3>
-                        <p class="theme">Theme: Art</p>
-                        <ul class="set-stats">
-                            <li><strong>Difficulty:</strong> Medium</li>
-                            <li><strong>Build Time:</strong> 10 - 12 hours</li>
-                            <li><strong>Accessibility:</strong> Highly tactile experience, includes audio soundtrack</li>
-                        </ul>
-                    </div>
-                </article>
-            </div>
-            <div class="explore-more">
-                <a href="browse.html" class="btn btn-primary">Explore More Sets</a>
+        <!-- Quick links -->
+        <section style="padding: 1rem 1.5rem 2rem;">
+            <div style="display:flex;gap:1rem;flex-wrap:wrap">
+                <a href="browse.html" class="btn btn-primary">Browse All Sets</a>
+                <a href="my-sets.html" class="btn btn-secondary">My Collection</a>
+                <a href="builder.html" class="btn btn-secondary">3D Builder</a>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; <span id="year"></span> LEGO Explorer Project — SI539 Final Project</p>
-    </footer>
+    <script src="js/state.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/sets-data.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-auth.js"></script>
+    <script src="js/supabase-sync.js"></script>
+    <script src="js/image-lightbox.js"></script>
+    <script>
+        (function () {
+            // Init shared shell
+            Shell.initNav('home');
+            Shell.initAuth();
+            Shell.initFooter();
+
+            // ========== Dynamic Hero Stats ==========
+            var setData = window.LEGO_SET_DATA || {};
+            var allSets = [];
+            Object.keys(setData).forEach(function (id) { allSets.push(setData[id]); });
+
+            var totalCount = allSets.length;
+            var themes = {};
+            var diffs = {};
+            allSets.forEach(function (s) {
+                if (s.theme) themes[s.theme] = true;
+                if (s.difficulty) diffs[s.difficulty] = true;
+            });
+
+            document.getElementById('stat-total').textContent = totalCount;
+            document.getElementById('stat-themes').textContent = Object.keys(themes).length;
+            document.getElementById('stat-diff').textContent = Object.keys(diffs).length;
+            document.getElementById('hero-badge').textContent = '🧱 ' + totalCount + ' LEGO Sets Available';
+
+            // ========== Dynamic Popular Sets Strip ==========
+            var stripIds = ['75192', '76444', '76417', '31212', '31214'];
+            var stripEl = document.getElementById('popular-strip');
+            var diffColors = { Easy: '#166437', Medium: '#0055BF', Hard: '#E22211' };
+
+            stripIds.forEach(function (id) {
+                var s = setData[id];
+                if (!s) return;
+                var card = document.createElement('div');
+                card.className = 'strip-card';
+                card.onclick = function () { location.href = 'browse.html?id=' + id; };
+                card.innerHTML =
+                    '<img src="' + s.image + '" alt="' + s.alt + '" loading="lazy">' +
+                    '<div class="strip-card-info">' +
+                        '<div class="strip-card-name">' + s.name + '</div>' +
+                        '<div class="strip-card-meta">' +
+                            '<span class="strip-card-badge" style="background:' + (diffColors[s.difficulty] || '#888') + '">' + s.difficulty + '</span>' +
+                            '<span>' + s.theme + '</span>' +
+                        '</div>' +
+                    '</div>';
+                stripEl.appendChild(card);
+            });
+
+            var moreCard = document.createElement('div');
+            moreCard.className = 'strip-card';
+            moreCard.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:200px;background:#f8f9fb;flex-direction:column;gap:0.5rem;font-size:0.85rem;color:#888;font-weight:600;border:2px dashed #ddd;';
+            moreCard.onclick = function () { location.href = 'browse.html'; };
+            moreCard.innerHTML = '<span style="font-size:1.8rem">➕</span><span>More Sets</span>';
+            stripEl.appendChild(moreCard);
+
+            // ========== Dynamic Collection Stats ==========
+            function updateCollectionStats() {
+                var tracked = AppState.getTrackerList();
+                var want    = tracked.filter(function (it) { return it.category === 'wishlist'; }).length;
+                var backlog = tracked.filter(function (it) { return it.category === 'backlog'; }).length;
+                var built   = tracked.filter(function (it) { return it.category === 'completed'; }).length;
+
+                var cards = document.querySelectorAll('#collection-grid .index-coll-num');
+                if (cards[0]) cards[0].textContent = want;
+                if (cards[1]) cards[1].textContent = backlog;
+                if (cards[2]) cards[2].textContent = built;
+
+                if (tracked.length > 0) {
+                    document.getElementById('hero-badge').textContent = '🧱 ' + totalCount + ' Sets · ' + tracked.length + ' Tracked';
+                }
+            }
+            updateCollectionStats();
+
+            // Listen for tracker changes
+            AppState.on('tracker-changed', updateCollectionStats);
+
+            // Cloud merge on page load
+            if (typeof authIsLoggedIn === 'function' && authIsLoggedIn()) {
+                syncFullMerge().then(function () {
+                    updateCollectionStats();
+                }).catch(function () {});
+            }
+        })();
+    </script>
 </body>
 </html>
-
-<script src="js/index.js"></script>
-<script src="js/image-lightbox.js"></script>
